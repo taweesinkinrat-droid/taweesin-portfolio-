@@ -400,6 +400,13 @@ html.sm-open,html.sm-open body{overflow:hidden}
 #vidModal .vm-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:clamp(8px,2.5vw,28px)}
 #vidModal video{max-width:100%;max-height:100%;width:auto;height:auto;aspect-ratio:16/9;border-radius:12px;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.55)}
 @media (max-width:700px){#vidModal .vm-stage{padding:0}#vidModal video{width:100%;border-radius:0}}
+/* official result sheets inside a competition post */
+.post-res{margin:14px 0 4px}
+.pr-h{font-size:.82rem;font-weight:700;letter-spacing:.02em;color:var(--muted);margin:0 0 8px}
+.pr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,210px));gap:10px}
+.pr-grid img{width:100%;aspect-ratio:992/1403;object-fit:cover;display:block;border-radius:10px;cursor:zoom-in;background:var(--card-2);
+  box-shadow:0 0 0 1px rgba(255,255,255,.08);transition:transform .25s,box-shadow .25s}
+.pr-grid img:hover{transform:translateY(-2px);box-shadow:0 0 0 1.5px var(--cyan)}
 /* recap-video button inside a competition post */
 .post-vid{display:flex;align-items:center;gap:14px;width:100%;margin:12px 0 4px;padding:10px;border-radius:14px;text-align:left;cursor:pointer;
   border:1px solid rgba(34,211,238,.32);background:linear-gradient(135deg,rgba(34,211,238,.10),rgba(34,211,238,.03));color:inherit;font:inherit;
@@ -1452,6 +1459,7 @@ const ROBOTS = [
    ],
    video:{src:"videos/WRG-Japan-2026-Student-Introduction-small.mp4",poster:P+"wrg-jp-video-poster.jpg",len:"3:19",
           label:{th:"ดูวิดีโอสรุปการแข่งขันที่ญี่ปุ่น",en:"Watch the WRG Japan recap video"}},
+   results:[P+"wrg-jp-result-hitthebox.jpg",P+"wrg-jp-result-beambattle.jpg",P+"wrg-jp-result-ibeam-senior.jpg"],
    pics:[P+"wrg-jp-1.jpg",P+"wrg-jp-4.jpg",P+"wrg-jp-2.jpg",P+"wrg-jp-3.jpg"], picPos:["50% 22%","50% 12%","50% 40%","50% 50%"]},
   {date:{th:"7–9 ส.ค. 2569",en:"Aug 7–9, 2026"}, medal:"gold",
    title:{th:"ชนะเลิศ WRG Thailand Championship 2026 — Hit the Box (Senior)",en:"Champion — WRG Thailand Championship 2026, Hit the Box (Senior)"},
@@ -1723,6 +1731,11 @@ const featHTML=p=>p.list?`<details class="feat"><summary>${L==="th"?"ฟีเ�
 
 /* a competition post can carry its own recap video (a file in videos/, not a YouTube clip):
    a poster button inside the post that opens the video in its own full-screen player */
+/* official result sheets (tall posters): shown whole, side by side, and open in the lightbox */
+function resSheets(list){
+  const k=grp(list.map(s=>({src:s})));
+  return `<div class="post-res"><p class="pr-h">${L==="th"?"📋 ประกาศผลอย่างเป็นทางการ":"📋 Official results"}</p><div class="pr-grid">${list.map((s,i)=>img(s,k,i)).join("")}</div></div>`;
+}
 function postVid(r){
   const v=r.video;
   return `<button type="button" class="post-vid" data-pvid="${v.src}" data-title="${T(r.title).replace(/"/g,"&quot;")}" data-poster="${v.poster||""}">
@@ -1735,6 +1748,7 @@ function post(r){
     <span class="tag-medal ${r.medal==="gold"?"m-gold":"m-cyan"}">${r.medal==="gold"?"🏆":"🌏"} ${T(r.title)}</span>
     ${r.story?`<div class="story">${r.story.map(([k,v])=>`<div class="srow ${k}"><b>${T(STORY_LABEL[k])}</b><span>${T(v)}</span></div>`).join("")}</div>`:`<p>${T(r.text)}</p>`}
     ${r.specs?`<div class="specs">${r.specs.map(s=>`<span class="chip">${s}</span>`).join("")}</div>`:""}
+    ${r.results?resSheets(r.results):""}
     ${r.video?postVid(r):""}
     ${pics(r.pics,r.picPos)}
   </article>`;
