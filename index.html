@@ -382,20 +382,41 @@ main{overflow-x:clip} /* the sideways slide never makes the page scroll horizont
 .stl-full:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 @media (min-width:701px){.stl-full{display:inline-flex}}
 html.sm-open,html.sm-open body{overflow:hidden}
-#stlModal{position:fixed;inset:0;z-index:2600;display:flex;flex-direction:column;
+#stlModal,#vidModal{position:fixed;inset:0;z-index:2600;display:flex;flex-direction:column;
   background:radial-gradient(80% 70% at 50% 45%,rgba(34,211,238,.10),transparent 70%),rgba(6,9,12,.985);
   animation:smIn .28s cubic-bezier(.2,.8,.2,1)}
 @keyframes smIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
-#stlModal .sm-bar{display:flex;align-items:center;gap:12px;padding:12px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));
+#stlModal .sm-bar,#vidModal .sm-bar{display:flex;align-items:center;gap:12px;padding:12px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));
   border-bottom:1px solid rgba(255,255,255,.07)}
-#stlModal .sm-title{flex:1;min-width:0;font-weight:700;font-size:1.02rem;color:#e6f1f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stlModal .sm-title,#vidModal .sm-title{flex:1;min-width:0;font-weight:700;font-size:1.02rem;color:#e6f1f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #stlModal .sm-hint{color:var(--muted);font-size:.8rem;white-space:nowrap}
-#stlModal .sm-btn{flex-shrink:0;height:36px;min-width:36px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);
+#stlModal .sm-btn,#vidModal .sm-btn{flex-shrink:0;height:36px;min-width:36px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);
   background:rgba(255,255,255,.05);color:#e6f1f5;font:600 .85rem/1 inherit;cursor:pointer}
-#stlModal .sm-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+#stlModal .sm-btn:hover,#vidModal .sm-btn:hover{border-color:var(--cyan);color:var(--cyan)}
 #stlModal .stl-viewer.stl-big{flex:1;aspect-ratio:auto;border-radius:0;background:transparent;box-shadow:none;touch-action:none}
 #stlModal .stl-big .stl-hint,#stlModal .stl-big .stl-full{display:none}
 @media (max-width:900px){#stlModal .sm-hint{display:none}}
+#vidModal{background:#05080b}
+#vidModal .vm-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:clamp(8px,2.5vw,28px)}
+#vidModal video{max-width:100%;max-height:100%;width:auto;height:auto;aspect-ratio:16/9;border-radius:12px;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+@media (max-width:700px){#vidModal .vm-stage{padding:0}#vidModal video{width:100%;border-radius:0}}
+/* recap-video button inside a competition post */
+.post-vid{display:flex;align-items:center;gap:14px;width:100%;margin:12px 0 4px;padding:10px;border-radius:14px;text-align:left;cursor:pointer;
+  border:1px solid rgba(34,211,238,.32);background:linear-gradient(135deg,rgba(34,211,238,.10),rgba(34,211,238,.03));color:inherit;font:inherit;
+  transition:border-color .2s,background .2s,transform .2s}
+.post-vid:hover{border-color:var(--cyan);background:linear-gradient(135deg,rgba(34,211,238,.17),rgba(34,211,238,.05))}
+.post-vid:active{transform:scale(.99)}
+.post-vid:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.pv-img{position:relative;flex:0 0 clamp(120px,34%,200px);aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
+.pv-img img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.pv-play{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(6,9,12,.62);border:1.5px solid rgba(255,255,255,.75);color:#fff;transition:transform .2s,background .2s,color .2s}
+.pv-play svg{width:18px;height:18px;margin-left:2px}
+.post-vid:hover .pv-play{transform:scale(1.08);background:var(--cyan);color:#06222b;border-color:var(--cyan)}
+.pv-len{position:absolute;right:6px;bottom:6px;font-size:.7rem;font-weight:700;padding:1px 6px;border-radius:6px;background:rgba(0,0,0,.72);color:#fff}
+.pv-txt{min-width:0;display:flex;flex-direction:column;gap:3px}
+.pv-txt b{color:var(--cyan);font-size:.95rem;line-height:1.35}
+.pv-txt small{color:var(--muted);font-size:.8rem}
 .stl-tag{position:absolute;top:8px;right:8px;font-size:.7rem;padding:3px 9px;border-radius:999px;background:rgba(34,211,238,.15);border:1px solid rgba(34,211,238,.4);color:var(--cyan);font-weight:600;letter-spacing:.03em;pointer-events:none;z-index:2}
 #p-design .card h3{margin-bottom:4px}
 #p-design .card p{font-size:.92rem}
@@ -1419,6 +1440,19 @@ const STORY_LABEL={
   problem:{th:"ปัญหา",en:"PROBLEM"}, did:{th:"สิ่งที่ทำ",en:"WHAT I BUILT"}
 };
 const ROBOTS = [
+  {date:{th:"16–19 พ.ย. 2569",en:"Nov 16–19, 2026"}, medal:"gold",
+   title:{th:"ชนะเลิศระดับนานาชาติ World Robot Games (WRG) Japan 2026 — Hit the Box (Senior)",en:"International Champion — World Robot Games (WRG) Japan 2026, Hit the Box (Senior)"},
+   text:{th:"ไปแข่งในฐานะตัวแทนประเทศไทยที่ Chibagin Arena เมืองชิบะ ประเทศญี่ปุ่น ได้รางวัลชนะเลิศ Hit the Box ประเภท Senior จาก 30 ทีม รองชนะเลิศอันดับ 2 iBEAM Battle จาก 42 ทีม และรองชนะเลิศอันดับ 3 iBEAM Robot จาก 31 ทีม",
+         en:"Representing Thailand at Chibagin Arena in Chiba, Japan, I won Hit the Box (Senior) out of 30 teams, took 2nd runner-up in iBEAM Battle out of 42 teams, and 3rd runner-up in iBEAM Robot out of 31 teams."},
+   story:[
+     ["what",{th:"การแข่งขันหุ่นยนต์ระดับนานาชาติ World Robot Games (WRG) Japan 2026 ณ Chibagin Arena เมืองชิบะ ประเทศญี่ปุ่น ลงแข่ง 3 รายการในฐานะตัวแทนประเทศไทย ได้แก่ Hit the Box (Senior), iBEAM Battle และ iBEAM Robot",en:"International robotics competition World Robot Games (WRG) Japan 2026 at Chibagin Arena, Chiba, Japan — three events as part of Team Thailand: Hit the Box (Senior), iBEAM Battle and iBEAM Robot"}],
+     ["role",{th:"ลงแข่งคนเดียว หุ่น Hit the Box ผมออกแบบ สร้าง และเขียนโปรแกรมเองทั้งหมด ตั้งแต่จัดวางอุปกรณ์โดยคำนึงถึงจุดศูนย์ถ่วงให้หุ่นมั่นคง ไปจนถึงกลไกแขนตี 360 องศาที่ตีกล่องได้หลายทิศทางโดยไม่ต้องหมุนตัว",en:"Competed solo. I designed, built and programmed the Hit the Box robot myself — from a component layout balanced around the centre of gravity to a 360° hitting arm that strikes the box from several directions without turning the robot"}],
+     ["result",{th:"🏆 ชนะเลิศ Hit the Box (Senior) จาก 30 ทีม · 🥉 รองชนะเลิศอันดับ 2 iBEAM Battle จาก 42 ทีม · 🏅 รองชนะเลิศอันดับ 3 iBEAM Robot จาก 31 ทีม",en:"🏆 Champion, Hit the Box (Senior) — 30 teams · 🥉 2nd runner-up, iBEAM Battle — 42 teams · 🏅 3rd runner-up, iBEAM Robot — 31 teams"}],
+     ["learned",{th:"ทุกครั้งที่หุ่นทำงานผิดพลาด ผมต้องวิเคราะห์หาสาเหตุ แก้ไข และทดสอบซ้ำให้ทันภายในเวลาของการแข่งขันจริง และได้เห็นมาตรฐานของเวทีระดับโลก รางวัลครั้งนี้จึงไม่ใช่แค่เกียรติยศ แต่เป็นแรงผลักดันให้พัฒนาตัวเองต่อไป",en:"Whenever the robot failed, I had to find the cause, fix it and re-test within the real competition schedule — and I saw what world-level standards look like. This award isn't just an honour; it's motivation to keep improving"}]
+   ],
+   video:{src:"videos/WRG-Japan-2026-Student-Introduction-small.mp4",poster:P+"wrg-jp-video-poster.jpg",len:"3:19",
+          label:{th:"ดูวิดีโอสรุปการแข่งขันที่ญี่ปุ่น",en:"Watch the WRG Japan recap video"}},
+   pics:[P+"wrg-jp-1.jpg",P+"wrg-jp-4.jpg",P+"wrg-jp-2.jpg",P+"wrg-jp-3.jpg"], picPos:["50% 22%","50% 12%","50% 40%","50% 50%"]},
   {date:{th:"7–9 ส.ค. 2569",en:"Aug 7–9, 2026"}, medal:"gold",
    title:{th:"ชนะเลิศ WRG Thailand Championship 2026 — Hit the Box (Senior)",en:"Champion — WRG Thailand Championship 2026, Hit the Box (Senior)"},
    text:{th:"ออกแบบและสร้างหุ่นเองทั้งหมด ตั้งแต่ตัวหุ่น ฮาร์ดแวร์ จนถึงโปรแกรมควบคุม ทดสอบและแก้ไขหลายรอบจนหุ่นทำภารกิจได้ทั้งเร็วและแม่น ได้สิทธิ์เป็นตัวแทนประเทศไทยไปแข่ง WRG รอบนานาชาติที่เมืองชิบะ ประเทศญี่ปุ่น 15–20 พ.ย. 2569 และผมได้ยืนยันสิทธิไปแข่งเป็นที่เรียบร้อย",
@@ -1596,6 +1630,7 @@ const CERTS = [
 ].map(([type,file,th,en,year])=>({type,src:C+file+".jpg",title:{th,en},year}));
 
 const VIDEOS = [ /* ใส่ YouTube ID ใน yt เช่น "dQw4w9WgXcQ" */
+  {title:{th:"WRG Japan 2026 — แข่งหุ่นยนต์ระดับนานาชาติ ที่ญี่ปุ่น",en:"WRG Japan 2026 — international robot competition in Japan"},yt:"5nXI_DJKMcY"},
   {title:{th:"WRG Hit the Box — รอบชนะเลิศ",en:"WRG Hit the Box — winning run"},yt:"B5hZ554a0ow"},
   {title:{th:"เบื้องหลัง FIRST Tech Challenge",en:"FIRST Tech Challenge — behind the scenes"},yt:"qDTtCO7ksys"},
   {title:{th:"ทดสอบหุ่นยนต์ Quick Box Drop",en:"Testing the Quick Box Drop robot"},yt:"731uQLWw-Lk"},
@@ -1609,28 +1644,29 @@ const VIDEOS = [ /* ใส่ YouTube ID ใน yt เช่น "dQw4w9WgXcQ" */
 ];
 
 const PHOTOS = [
+  "wrg-jp-1","wrg-jp-4","wrg-jp-2","wrg-jp-3",                      /* WRG Japan 2026 (added Nov 2026) */
   "wrg-stage","wrg-team","wrg-field","tbn1-trophy","tbn1-stage-1","tbn1-stage-2","ftc-team","grc-team","sc-team","sc-fall-detect",
   ...Array.from({length:12},(_,i)=>String(21+i)),                 /* FTC · IRO · CPU ASEAN Grand Prix (added Oct–Nov 2026) */
   ...Array.from({length:17},(_,i)=>"gallery-"+String(i+1).padStart(2,"0")),
   ...Array.from({length:20},(_,i)=>String(i+1))
 ].map(n=>P+n+".jpg");
 const NEW_PHOTOS=Array.from({length:12},(_,i)=>P+(21+i)+".jpg");
-const PHOTOS_HOME=PHOTOS.filter(s=>!NEW_PHOTOS.includes(s));       /* PC home photo strip keeps its original set */
+const PHOTOS_HOME=PHOTOS.filter(s=>!NEW_PHOTOS.includes(s)&&!s.includes("wrg-jp-"));       /* PC home photo strip keeps its original set */
 /* width ÷ height of every photo, so the gallery is laid out at its final size before any picture downloads
    (no jumping / re-arranging while they load). A photo missing here still works — it is measured on load. */
-const PH_AR={"wrg-stage":1.334,"wrg-team":1.334,"wrg-field":1.334,"tbn1-trophy":0.75,"tbn1-stage-1":1.5,"tbn1-stage-2":1.334,"ftc-team":1.334,"grc-team":1.333,"sc-team":1.5,"sc-fall-detect":1.7,"gallery-01":1.331,"gallery-02":1.331,"gallery-03":1.496,"gallery-04":1.331,"gallery-05":1.333,"gallery-06":1.331,"gallery-07":1.331,"gallery-08":1.331,"gallery-09":1.502,"gallery-10":0.668,"gallery-11":1.331,"gallery-12":1.496,"gallery-13":1.5,"gallery-14":1.502,"gallery-15":2.222,"gallery-16":1.331,"gallery-17":1.331,"1":1.5,"2":1.5,"3":1.5,"4":1.333,"5":0.667,"6":1.5,"7":1.5,"8":1.5,"9":1.5,"10":1.5,"11":0.667,"12":1.5,"13":1.5,"14":1.5,"15":1.499,"16":1.499,"17":1.333,"18":1.333,"19":0.75,"20":0.562,"21":2.224,"22":1.333,"23":1.773,"24":1.347,"25":1.536,"26":1.333,"27":1.333,"28":1.498,"29":1.498,"30":1.498,"31":1.498,"32":1.498};
+const PH_AR={"wrg-jp-1":0.75,"wrg-jp-2":1.333,"wrg-jp-3":2.224,"wrg-jp-4":0.75,"wrg-stage":1.334,"wrg-team":1.334,"wrg-field":1.334,"tbn1-trophy":0.75,"tbn1-stage-1":1.5,"tbn1-stage-2":1.334,"ftc-team":1.334,"grc-team":1.333,"sc-team":1.5,"sc-fall-detect":1.7,"gallery-01":1.331,"gallery-02":1.331,"gallery-03":1.496,"gallery-04":1.331,"gallery-05":1.333,"gallery-06":1.331,"gallery-07":1.331,"gallery-08":1.331,"gallery-09":1.502,"gallery-10":0.668,"gallery-11":1.331,"gallery-12":1.496,"gallery-13":1.5,"gallery-14":1.502,"gallery-15":2.222,"gallery-16":1.331,"gallery-17":1.331,"1":1.5,"2":1.5,"3":1.5,"4":1.333,"5":0.667,"6":1.5,"7":1.5,"8":1.5,"9":1.5,"10":1.5,"11":0.667,"12":1.5,"13":1.5,"14":1.5,"15":1.499,"16":1.499,"17":1.333,"18":1.333,"19":0.75,"20":0.562,"21":2.224,"22":1.333,"23":1.773,"24":1.347,"25":1.536,"26":1.333,"27":1.333,"28":1.498,"29":1.498,"30":1.498,"31":1.498,"32":1.498};
 
 const SKILLS = ["C / C++","Python","Arduino","SketchUp"];
 
 /* เส้นทางการแข่งขัน (เก่า → ใหม่) — go = โพสต์ในหน้า "แข่งหุ่นยนต์" ที่จะเปิดเมื่อกด */
 const JOURNEY = [
-  {date:{th:"2567–2568",en:"2024–25"}, kind:"gold", go:"robot-6", t:{th:"ชนะเลิศ Robotic Thai Youth League",en:"Champion — Robotic Thai Youth League"}, s:{th:"Division 3 · เหรียญทอง Network School Robot และ Rescue Survival Bag",en:"Division 3 · Gold in Network School Robot & Rescue Survival Bag"}},
-  {date:{th:"2568–2569",en:"2025–26"}, kind:"intl", go:"robot-5", t:{th:"เวทีนานาชาติ FTC และ GRC",en:"International stage — FTC & GRC"}, s:{th:"Best Booth Presentation Award — FTC Thailand",en:"Best Booth Presentation Award — FTC Thailand"}},
-  {date:{th:"ส.ค.–ต.ค. 2568",en:"Aug–Oct 2025"}, kind:"medal", go:"robot-4", t:{th:"เหรียญทอง 5 รายการ",en:"Five gold medals"}, s:{th:"Robot Realm Robotic Olympiad 2025",en:"Robot Realm Robotic Olympiad 2025"}},
-  {date:{th:"ม.ค. 2569",en:"Jan 2026"}, kind:"gold", go:"robot-3", t:{th:"ชนะเลิศ 2 รายการ",en:"Two regional titles"}, s:{th:"ศิลปหัตถกรรมนักเรียน ระดับเขตพื้นที่ ครั้งที่ 73",en:"73rd Student Arts & Crafts Festival"}},
-  {date:{th:"พ.ค. 2569",en:"May 2026"}, kind:"royal", go:"robot-2", t:{th:"ชนะเลิศระดับประเทศ ถ้วยพระราชทาน",en:"National Champion — Royal Trophy"}, s:{th:"TO BE NUMBER ONE Robot Championship",en:"TO BE NUMBER ONE Robot Championship"}},
-  {date:{th:"7–9 ส.ค. 2569",en:"Aug 7–9, 2026"}, kind:"gold", go:"robot-0", t:{th:"ชนะเลิศ WRG Thailand 2026",en:"Champion — WRG Thailand 2026"}, s:{th:"Hit the Box (Senior)",en:"Hit the Box (Senior)"}},
-  {date:{th:"15–20 พ.ย. 2569",en:"Nov 15–20, 2026"}, kind:"next", go:"robot-0", t:{th:"ตัวแทนประเทศไทย — WRG นานาชาติ",en:"Team Thailand — WRG International"}, s:{th:"เมืองชิบะ ประเทศญี่ปุ่น",en:"Chiba, Japan"}}
+  {date:{th:"2567–2568",en:"2024–25"}, kind:"gold", go:"robot-7", t:{th:"ชนะเลิศ Robotic Thai Youth League",en:"Champion — Robotic Thai Youth League"}, s:{th:"Division 3 · เหรียญทอง Network School Robot และ Rescue Survival Bag",en:"Division 3 · Gold in Network School Robot & Rescue Survival Bag"}},
+  {date:{th:"2568–2569",en:"2025–26"}, kind:"intl", go:"robot-6", t:{th:"เวทีนานาชาติ FTC และ GRC",en:"International stage — FTC & GRC"}, s:{th:"Best Booth Presentation Award — FTC Thailand",en:"Best Booth Presentation Award — FTC Thailand"}},
+  {date:{th:"ส.ค.–ต.ค. 2568",en:"Aug–Oct 2025"}, kind:"medal", go:"robot-5", t:{th:"เหรียญทอง 5 รายการ",en:"Five gold medals"}, s:{th:"Robot Realm Robotic Olympiad 2025",en:"Robot Realm Robotic Olympiad 2025"}},
+  {date:{th:"ม.ค. 2569",en:"Jan 2026"}, kind:"gold", go:"robot-4", t:{th:"ชนะเลิศ 2 รายการ",en:"Two regional titles"}, s:{th:"ศิลปหัตถกรรมนักเรียน ระดับเขตพื้นที่ ครั้งที่ 73",en:"73rd Student Arts & Crafts Festival"}},
+  {date:{th:"พ.ค. 2569",en:"May 2026"}, kind:"royal", go:"robot-3", t:{th:"ชนะเลิศระดับประเทศ ถ้วยพระราชทาน",en:"National Champion — Royal Trophy"}, s:{th:"TO BE NUMBER ONE Robot Championship",en:"TO BE NUMBER ONE Robot Championship"}},
+  {date:{th:"7–9 ส.ค. 2569",en:"Aug 7–9, 2026"}, kind:"gold", go:"robot-1", t:{th:"ชนะเลิศ WRG Thailand 2026",en:"Champion — WRG Thailand 2026"}, s:{th:"Hit the Box (Senior)",en:"Hit the Box (Senior)"}},
+  {date:{th:"16–19 พ.ย. 2569",en:"Nov 16–19, 2026"}, kind:"intl", go:"robot-0", t:{th:"ชนะเลิศ WRG Japan 2026 (นานาชาติ)",en:"Champion — WRG Japan 2026 (International)"}, s:{th:"Hit the Box (Senior) · รองชนะเลิศอีก 2 รายการ — ชิบะ ญี่ปุ่น",en:"Hit the Box (Senior) · plus two runner-up awards — Chiba, Japan"}}
 ];
 
 /* ===================================================================== */
@@ -1678,19 +1714,29 @@ function grp(list){const k="g"+(gid++);GROUPS[k]=list;return k}
    stays smooth); the lightbox still opens the full-size original. If a thumb is missing, the original loads. */
 const TH=src=>String(src).replace(/^images\/(photos|certs)\//,"images/thumbs/$1/");
 window.thumbFail=el=>{ el.onerror=null; el.src=el.src.replace("/images/thumbs/","/images/"); };
-const img=(src,k,i,alt="")=>`<img src="${TH(src)}" loading="lazy" decoding="async" onerror="thumbFail(this)" alt="${alt}" data-g="${k}" data-i="${i}">`;
-function pics(list){const k=grp(list.map(s=>({src:s})));const n=Math.min(list.length,4);return `<div class="pics n${n}">${list.slice(0,4).map((s,i)=>img(s,k,i)).join("")}</div>`}
+const img=(src,k,i,alt="",pos="")=>`<img src="${TH(src)}" loading="lazy" decoding="async" onerror="thumbFail(this)" alt="${alt}" data-g="${k}" data-i="${i}"${pos?` style="object-position:${pos}"`:""}>`;
+/* pos (optional): where each photo is anchored when the grid crops it to 4:3 — keeps faces in frame on tall photos */
+function pics(list,pos){const k=grp(list.map(s=>({src:s})));const n=Math.min(list.length,4);return `<div class="pics n${n}">${list.slice(0,4).map((s,i)=>img(s,k,i,"",pos&&pos[i])).join("")}</div>`}
 
 const storyHTML=p=>`<div class="story">${p.story.map(([k,v])=>`<div class="srow ${k}"><b>${T(STORY_LABEL[k])}</b><span>${T(v)}</span></div>`).join("")}</div>`;
 const featHTML=p=>p.list?`<details class="feat"><summary>${L==="th"?"ฟีเจอร์ทั้งหมด":"All features"}</summary><ul class="dots">${T(p.list).map(x=>`<li>${x}</li>`).join("")}</ul></details>`:"";
 
+/* a competition post can carry its own recap video (a file in videos/, not a YouTube clip):
+   a poster button inside the post that opens the video in its own full-screen player */
+function postVid(r){
+  const v=r.video;
+  return `<button type="button" class="post-vid" data-pvid="${v.src}" data-title="${T(r.title).replace(/"/g,"&quot;")}" data-poster="${v.poster||""}">
+    <span class="pv-img"><img src="${v.poster}" loading="lazy" decoding="async" alt=""><span class="pv-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>${v.len?`<span class="pv-len">${v.len}</span>`:""}</span>
+    <span class="pv-txt"><b>▶ ${T(v.label)}</b><small>${L==="th"?"เปิดดูแบบเต็มจอ":"Opens in a full-screen player"}</small></span></button>`;
+}
 function post(r){
   return `<article class="card post" data-item="Robot: ${r.title.en}">
     <div class="post-head"><div class="av" style="background-image:url(${P}profile.jpg)"></div><div><b>${T(ME.name)}</b><small>${T(r.date)}</small></div></div>
     <span class="tag-medal ${r.medal==="gold"?"m-gold":"m-cyan"}">${r.medal==="gold"?"🏆":"🌏"} ${T(r.title)}</span>
     ${r.story?`<div class="story">${r.story.map(([k,v])=>`<div class="srow ${k}"><b>${T(STORY_LABEL[k])}</b><span>${T(v)}</span></div>`).join("")}</div>`:`<p>${T(r.text)}</p>`}
     ${r.specs?`<div class="specs">${r.specs.map(s=>`<span class="chip">${s}</span>`).join("")}</div>`:""}
-    ${pics(r.pics)}
+    ${r.video?postVid(r):""}
+    ${pics(r.pics,r.picPos)}
   </article>`;
 }
 
@@ -1719,7 +1765,7 @@ function cine(HL){
   const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const ico={gold:"🏆",royal:"👑",medal:"🥇",intl:"🌏",next:FLAG["🇯🇵"]};
   const jPic=j=>{ const r=ROBOTS[+String(j.go).split("-")[1]]; if(!r||!r.pics)return P+"wrg-team.jpg"; return j.kind==="next"?(r.pics[1]||r.pics[0]):r.pics[0]; };
-  const hlPic={"robots:robot-0":P+"wrg-stage.jpg","robots:robot-2":P+"tbn1-stage-1.jpg","projects:smart":P+"sc-fall-detect.jpg","design:design-top":P+"wrg-field.jpg","certs:certs-top":C+"champ-01-wrg-hitthebox-2026.jpg"};
+  const hlPic={"robots:robot-0":P+"wrg-jp-2.jpg","robots:robot-3":P+"tbn1-stage-1.jpg","projects:smart":P+"sc-fall-detect.jpg","design:design-top":P+"wrg-field.jpg","certs:certs-top":C+"champ-01-wrg-hitthebox-2026.jpg"};
   const feat=DESIGNS.find(d=>d.stl&&/life the cube/i.test(d.stl))||DESIGNS.find(d=>d.stl);
   const pg=grp(PHOTOS_HOME.slice(0,28).map(s=>({src:s})));
   const strip=(list,off)=>{ const h=list.map((s,i)=>img(s,pg,i+off)).join(""); return h+h; };
@@ -1911,8 +1957,8 @@ function render(){
   const pk=grp(PHOTOS.slice(0,9).map(s=>({src:s})));
   const nType=t=>CERTS.filter(c=>c.type===t).length;
   const HL=[
-    ["gold","🏆","robots:robot-0",{th:"ชนะเลิศ WRG Thailand 2026",en:"Champion — WRG Thailand 2026"},{th:"ตัวแทนประเทศไทย → WRG ญี่ปุ่น พ.ย. 2569",en:"Team Thailand → WRG Japan, Nov 2026"}],
-    ["gold","👑","robots:robot-2",{th:"ชนะเลิศระดับประเทศ ถ้วยพระราชทาน",en:"National Champion — Royal Trophy"},{th:"TO BE NUMBER ONE Robot Championship",en:"TO BE NUMBER ONE Robot Championship"}],
+    ["gold","🏆","robots:robot-0",{th:"ชนะเลิศระดับนานาชาติ WRG Japan 2026",en:"International Champion — WRG Japan 2026"},{th:"Hit the Box (Senior) · ต่อยอดจากแชมป์ WRG Thailand 2026",en:"Hit the Box (Senior) · after winning WRG Thailand 2026"}],
+    ["gold","👑","robots:robot-3",{th:"ชนะเลิศระดับประเทศ ถ้วยพระราชทาน",en:"National Champion — Royal Trophy"},{th:"TO BE NUMBER ONE Robot Championship",en:"TO BE NUMBER ONE Robot Championship"}],
     ["","🧠","projects:smart",{th:"Smart Classroom AI",en:"Smart Classroom AI"},{th:"AI ตรวจจับเหตุฉุกเฉินในห้องเรียน · ผ่านเข้ารอบ depa",en:"AI emergency detection for classrooms · depa round"}],
     ["","📐","design:design-top",{th:"ออกแบบชิ้นส่วนหุ่นยนต์เอง",en:"Robot parts I designed"},{th:`${DESIGNS.length} โมเดล · หมุนดูแบบ 3D ได้`,en:`${DESIGNS.length} models · rotate them in 3D`}],
     ["","📜","certs:certs-top",{th:`เกียรติบัตร ${CERTS.length} ใบ`,en:`${CERTS.length} certificates`},{th:`ชนะเลิศ ${nType("champ")} · รางวัล/เหรียญ ${nType("award")} · คอร์ส ${nType("course")}`,en:`${nType("champ")} titles · ${nType("award")} medals · ${nType("course")} courses`}]
@@ -2133,6 +2179,7 @@ document.addEventListener("click",e=>{
   const g=e.target.closest("[data-go]");if(g)return go(g.dataset.go,g.dataset.anchor);
   const f=e.target.closest("[data-f]");if(f){certF=f.dataset.f;return renderCerts();}
   const vp=e.target.closest(".vid-poster");if(vp)return playVideo(vp.parentElement);
+  const pv=e.target.closest("[data-pvid]");if(pv)return openPostVideo(pv);
   const im=e.target.closest("[data-g]");if(im)openLB(im.dataset.g,+im.dataset.i);
 });
 document.addEventListener("play",e=>{ if(e.target.tagName==="VIDEO") stopActiveVideo(); },true);
@@ -2502,6 +2549,28 @@ function openStlFull(el,from){
   m.querySelector(".sm-x").focus({preventScroll:true});
   initStlViewers();
   if(typeof track==="function") track("model_fullscreen",{item_name:title});
+}
+
+/* RECAP VIDEO PLAYER: a post's own video (videos/*.mp4) opens big in its own player, separate from the Videos tab.
+   Closing it stops the video and drops the file so it stops downloading. */
+function openPostVideo(btn){
+  if(document.getElementById("vidModal"))return;
+  const th=L==="th", title=btn.dataset.title||"Video";
+  stopActiveVideo(); document.querySelectorAll("video").forEach(v=>v.pause());
+  const m=document.createElement("div"); m.id="vidModal"; m.setAttribute("role","dialog"); m.setAttribute("aria-modal","true"); m.setAttribute("aria-label",title);
+  m.innerHTML=`<div class="sm-bar"><div class="sm-title"></div><button type="button" class="sm-btn sm-x" aria-label="${th?"ปิด":"Close"}">✕</button></div>
+    <div class="vm-stage"><video controls autoplay playsinline preload="metadata" ${btn.dataset.poster?`poster="${btn.dataset.poster}"`:""} data-item="${title.replace(/"/g,"&quot;")}"><source src="${btn.dataset.pvid}" type="video/mp4"></video></div>`;
+  m.querySelector(".sm-title").textContent=title;
+  document.body.appendChild(m); document.documentElement.classList.add("sm-open");
+  const vid=m.querySelector("video");
+  const close=()=>{ try{ vid.pause(); vid.removeAttribute("src"); vid.innerHTML=""; vid.load(); }catch(e){}
+    m.remove(); document.documentElement.classList.remove("sm-open"); removeEventListener("keydown",key,true); btn.focus({preventScroll:true}); };
+  const key=e=>{ if(e.key==="Escape"){ e.stopPropagation(); close(); } };
+  addEventListener("keydown",key,true);
+  m.querySelector(".sm-x").onclick=close;
+  m.addEventListener("click",e=>{ if(e.target===m||e.target.classList.contains("vm-stage")) close(); });
+  m.querySelector(".sm-x").focus({preventScroll:true});
+  const pr=vid.play&&vid.play(); if(pr&&pr.catch) pr.catch(()=>{});   /* autoplay can be refused (e.g. iPhone low-power mode) — the controls are there */
 }
 
 /* ---------- motion (GSAP) ---------- */
@@ -3381,7 +3450,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-search]")) ope
 /* keyboard: ← → switch section (tablet/desktop) · "/" also opens search */
 addEventListener("keydown",e=>{
   const typing=/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName||""))||e.target.isContentEditable;
-  const modal=qsEl.classList.contains("open")||lb.classList.contains("open")||document.getElementById("stlModal")||document.getElementById("stats")&&document.getElementById("stats").offsetParent!==null||document.querySelector(".offcanvas.show");
+  const modal=qsEl.classList.contains("open")||lb.classList.contains("open")||document.getElementById("stlModal")||document.getElementById("vidModal")||document.getElementById("stats")&&document.getElementById("stats").offsetParent!==null||document.querySelector(".offcanvas.show");
   if(typing||modal||e.altKey||e.ctrlKey||e.metaKey) return;
   if(e.key==="/"){ e.preventDefault(); openSearch(); return; }
   if((e.key==="ArrowRight"||e.key==="ArrowLeft")&&!e.target.closest(".j-track,.stl-viewer,video")){
