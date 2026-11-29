@@ -1618,6 +1618,30 @@ html.m .qs-box{background:#0d1219;border-color:var(--m-ln2)}
 html.m .qs-it.on{background:rgba(34,211,238,.08)}
 /* toast above the bottom bar */
 html.m .toast{bottom:calc(var(--m-nav) + env(safe-area-inset-bottom) + .8rem)}
+
+/* ===== phone polish (v2) ===== */
+/* Thai text never gets letter-spacing or caps: the spaced-out labels broke Thai words apart */
+html.m[lang=th] :is(.m-k,.m-txt h3,.m-st b,.mc-d,.mj-t i,.ms-h,.mc-chip,.m-tag){letter-spacing:0;text-transform:none;font-family:"TK Sans","IBM Plex Sans Thai",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+html.m[lang=th] :is(.m-k,.m-txt h3,.m-st b){font-size:.72rem;font-weight:600}
+html.m[lang=th] :is(.mc-d,.mj-t i){font-size:.7rem}
+html.m[lang=th] .mc-chip{font-size:.7rem;font-weight:600}
+/* hero: calmer rhythm, one tidy achievements card, equal-width buttons */
+html.m .m-hero{padding-bottom:1.9rem}
+html.m .m-hero::after{opacity:.28}
+html.m .mh-name{margin:1.4rem 0 .55rem;font-size:2.15rem;line-height:1.12}
+html.m .mh-tag{max-width:34ch;text-wrap:pretty}
+html.m .mh-bar{margin:1.15rem 0 1.1rem}
+html.m .mh-badges{display:grid;gap:0;border:1px solid var(--m-ln2);border-radius:.9rem;overflow:hidden;background:rgba(14,19,26,.72)}
+html.m .mh-b{display:flex;gap:.55rem;padding:.7rem .85rem;border:0;border-radius:0;font-size:.8rem;line-height:1.35;color:#d6dee6;background:none}
+html.m .mh-b+.mh-b{border-top:1px solid var(--m-ln)}
+html.m .mh-b.top{background:rgba(245,196,81,.07);color:var(--m-gold);font-weight:600}
+html.m .mh-cta{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1.25rem}
+html.m .mh-cta .m-btn{width:100%;height:3rem;font-size:.9rem}
+/* press feedback: a small, quick scale instead of only fading */
+html.m :is(.m-btn,.mt-ic,.mf,.mj,.m-cert,.ms-a,.ms-row,.m-all,.m-cta,.mch,.mc-cover){transition:transform 160ms cubic-bezier(.23,1,.32,1),opacity 160ms ease}
+html.m :is(.m-btn,.mt-ic,.ms-a,.m-all,.m-cta,.mch):active{transform:scale(.96)}
+html.m :is(.mf,.mj,.m-cert,.ms-row):active{transform:scale(.985)}
+@media (prefers-reduced-motion:reduce){html.m :is(.m-btn,.mt-ic,.mf,.mj,.m-cert,.ms-a,.ms-row,.m-all,.m-cta,.mch):active{transform:none}}
 </style>
 </head>
 <body>
