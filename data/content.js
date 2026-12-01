@@ -2,7 +2,7 @@
    Plain data only: every page of the site is built from this file. */
 window.TK_CONTENT = {
  "version": 1,
- "updated": "2026-12-01T22:45",
+ "updated": "2026-12-01T22:47",
  "me": {
   "name": {
    "th": "ทวีสิน กลิ่นรัตน์",
@@ -1394,6 +1394,15 @@ window.TK_CONTENT = {
  ],
  "videos": [
   {
+   "id": "yt-Mc3XgymbK4w",
+   "posted": "2026-12-01T22:46",
+   "title": {
+    "th": "หมอ",
+    "en": "doctor"
+   },
+   "yt": "Mc3XgymbK4w"
+  },
+  {
    "id": "yt-5nXI_DJKMcY",
    "posted": "2026-11-29T21:09",
    "title": {
@@ -1924,5 +1933,5 @@ window.TK_CONTENT = {
    }
   }
  ],
- "rev": "53d37233"
+ "rev": "29ece8c7"
 };
