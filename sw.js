@@ -1,14 +1,15 @@
 /* TK Portfolio service worker
-   - the page itself (index.html) always comes fresh from the network; the saved copy is only used offline
+   - the page itself (index.html) and its content (data/content.js) always come fresh from the network;
+     the saved copies are only used offline
    - pictures, fonts and the CDN libraries are saved the first time they are viewed, then load instantly
    - videos, 3D models and PDFs are never saved (too big) */
-const SHELL = "tk-shell-v3";
-const MEDIA = "tk-media-v3";
+const SHELL = "tk-shell-v4";
+const MEDIA = "tk-media-v4";
 const MEDIA_MAX = 260;
 
 self.addEventListener("install", e => {
   self.skipWaiting();
-  e.waitUntil(caches.open(SHELL).then(c => c.addAll(["./", "manifest.webmanifest", "icons/icon-192.png"])).catch(() => {}));
+  e.waitUntil(caches.open(SHELL).then(c => c.addAll(["./", "data/content.js", "manifest.webmanifest", "icons/icon-192.png"])).catch(() => {}));
 });
 
 self.addEventListener("activate", e => {
@@ -41,6 +42,20 @@ self.addEventListener("fetch", e => {
         return res;
       } catch (err) {
         return (await caches.match(req)) || (await caches.match("./")) || Response.error();
+      }
+    })());
+    return;
+  }
+
+  /* portfolio content: network first (new posts appear straight away), saved copy when offline */
+  if (same && url.pathname.endsWith("/data/content.js")) {
+    e.respondWith((async () => {
+      try {
+        const res = await fetch(req, { cache: "no-cache" });
+        if (res.ok) { const c = await caches.open(SHELL); c.put("data/content.js", res.clone()); }
+        return res;
+      } catch (err) {
+        return (await caches.match("data/content.js")) || Response.error();
       }
     })());
     return;
