@@ -1504,6 +1504,11 @@ window.TK_CONTENT = {
  ],
  "photos": [
   {
+   "src": "images/photos/photo-20261201-xlye.jpg",
+   "ar": 0.573,
+   "home": false
+  },
+  {
    "src": "images/photos/wrg-jp-1.jpg",
    "ar": 0.75,
    "home": false
@@ -1933,5 +1938,8 @@ window.TK_CONTENT = {
    }
   }
  ],
- "rev": "29ece8c7"
+ "rev": "88d685fc",
+ "focus": {
+  "images/photos/photo-20261201-xlye.jpg": "49% 4%"
+ }
 };
