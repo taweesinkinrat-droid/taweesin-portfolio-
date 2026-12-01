@@ -1979,7 +1979,8 @@ html[lang=th] .c-label{font-size:.86rem}
 </div>
 
 <!-- all portfolio content (posts, photos, profile) — written by the back-office -->
-<script src="data/content.js"></script>
+<script>/* newest content, never a copy older than a minute (the browser would otherwise keep it for 10 min) */
+document.write('<script src="data/content.js?v='+Math.floor(Date.now()/6e4)+'"><\/script>');</script>
 <script>/* back-office preview (only inside the back-office's own frame): show the edits that are not saved yet */
 try{ if(/[?&]preview=1/.test(location.search)&&window.parent!==window&&parent.TKAdmin&&parent.TKAdmin.previewData){ window.TK_CONTENT=parent.TKAdmin.previewData(); } }catch(e){}</script>
 <script>(function(){ var c=window.TK_CONTENT; if(!c||!c.me) return; var h=document.documentElement, st=h.style, f=c.focus||{};
