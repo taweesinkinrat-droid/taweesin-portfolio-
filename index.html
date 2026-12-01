@@ -64,7 +64,7 @@ addEventListener("load",function(){ if(!window.__siteReady){ document.documentEl
   p.style.cssText="position:absolute;left:-9999px;top:0;font:100px/1 sans-serif;visibility:hidden;white-space:nowrap";
   p.textContent="M"; d.appendChild(p); var f=p.getBoundingClientRect().height/100; d.removeChild(p);
   if(f>1.03||(f<0.97&&f>0.4)){ var st=document.createElement("style");
-    st.textContent="html{font-size:"+(15/f).toFixed(3)+"px!important}@media (min-width:768px){html{font-size:"+(16/f).toFixed(3)+"px!important}}#stats{font-size:"+(14/f).toFixed(3)+"px!important}";
+    st.textContent="html{font-size:"+(15/f).toFixed(3)+"px!important}@media (min-width:768px){html{font-size:"+(16/f).toFixed(3)+"px!important}}#stats{font-size:"+(14/f).toFixed(3)+"px!important}#adm{font-size:"+(15/f).toFixed(3)+"px!important}";
     document.head.appendChild(st); d.setAttribute("data-textzoom",f.toFixed(2)); }
 }catch(e){} })();
 </script>
@@ -765,6 +765,20 @@ footer .priv{flex-basis:100%;font-size:.72rem;color:#6f7d88;opacity:.85}
 #stats .st-adm-danger{padding-top:12px;margin-top:6px;border-top:1px solid #232b33}
 #stats .st-msg{font-size:.82rem;color:#8796a1}#stats .st-msg.ok{color:#86efac}#stats .st-msg.bad{color:#fca5a5}
 #stats .st-err{color:#fca5a5;font-size:.85rem;min-height:1.2em}
+#admPick{position:fixed;inset:0;z-index:5050;display:flex;align-items:center;justify-content:center;padding:16px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#admPick .ap-bg{position:absolute;inset:0;background:rgba(3,6,9,.6);animation:apFade .2s ease}
+#admPick .ap-box{position:relative;width:100%;max-width:340px;display:grid;gap:8px;padding:16px;border-radius:18px;background:#121920;border:1px solid #222c35;color:#e6edf2;
+  box-shadow:0 24px 60px rgba(0,0,0,.5);animation:apIn .24s cubic-bezier(.23,1,.32,1)}
+#admPick .ap-box>b{font-size:.8em;letter-spacing:.06em;color:#22d3ee;margin:0 0 2px 2px}
+#admPick button{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:12px;border:1px solid #27323c;background:#161d24;color:inherit;font:inherit;text-align:left;cursor:pointer;
+  transition:transform .16s cubic-bezier(.23,1,.32,1),border-color .16s ease}
+#admPick button:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){#admPick button:hover{border-color:#22d3ee66}}
+#admPick button>span:first-child{font-size:1.4em;width:30px;text-align:center}
+#admPick button small{display:block;color:#8ea0ac;font-size:.82em}
+#admPick .ap-x{justify-content:center;background:transparent;border-color:transparent;color:#8ea0ac}
+@keyframes apFade{from{opacity:0}}@keyframes apIn{from{opacity:0;transform:scale(.96)}}
+@media (prefers-reduced-motion:reduce){#admPick *{animation:none!important;transition:none!important}}
 
 /* ---------- opening splash (first visit per session) ---------- */
 #splash{display:none}
@@ -2210,6 +2224,7 @@ function cine(HL){
   const ico={gold:"🏆",royal:"👑",medal:"🥇",intl:"🌏",next:FLAG["🇯🇵"]};
   const jPic=j=>{ const r=ROBOTS[+String(j.go).split("-")[1]]; if(!r||!r.pics)return P+"wrg-team.jpg"; return j.kind==="next"?(r.pics[1]||r.pics[0]):r.pics[0]; };
   const hlPic=HL_PIC;
+  const HLD=HL.find(h=>h[2]==="design:design-top")||["","","",UI.design,{th:`${DESIGNS.length} โมเดล · หมุนดูแบบ 3D ได้`,en:`${DESIGNS.length} models · rotate them in 3D`}];
   const feat=DESIGNS.find(d=>d.stl&&/life the cube/i.test(d.stl))||DESIGNS.find(d=>d.stl);
   const pg=grp(PHOTOS_HOME.slice(0,28).map(s=>({src:s})));
   const strip=(list,off)=>{ const h=list.map((s,i)=>img(s,pg,i+off)).join(""); return h+h; };
@@ -2267,10 +2282,11 @@ function cine(HL){
 
   <section class="c-sec c-projects"><div class="container-xl">
     <p class="c-label"><b>03</b>${T(UI.projects)}</p>
-    ${projRow(PROJECTS[0],"smart",PROJECTS[0].img)}
-    ${PROJECTS[1]?projRow(PROJECTS[1],"",(PROJECTS[1].video&&PROJECTS[1].video.poster)||PROJECTS[1].img||P+"ecb-poster.jpg"):""}
+    ${(()=>{ const ps=PROJECTS.find(p=>p.layout==="smart")||PROJECTS[0], po=PROJECTS.find(p=>p!==ps);
+      const an=p=>p.layout==="smart"?"smart":"project-"+PROJECTS.indexOf(p), pic=p=>p===ps&&p.img?p.img:(p.video&&p.video.poster)||p.img||(p.more||[])[0]||P+"ecb-poster.jpg";
+      return (ps?projRow(ps,an(ps),pic(ps)):"")+(po?" "+projRow(po,an(po),pic(po)):""); })()}
     ${feat?`<article class="c-proj c-3d c-rv" data-item="Home: 3D teaser"><div class="c-pimg"><div class="stl-viewer" data-stl="${feat.stl}"><span class="stl-tag">3D</span><div class="stl-loading">${th?"กำลังโหลดโมเดล 3D…":"Loading 3D model…"}</div></div></div>
-      <div class="c-ptxt"><span class="tag-medal m-cyan">📐 ${T(HL[3][3])}</span><h3>${T(feat.title)}</h3><p>${T(feat.text)}</p><p class="c-note">${T(HL[3][4])}</p>
+      <div class="c-ptxt"><span class="tag-medal m-cyan">📐 ${T(HLD[3])}</span><h3>${T(feat.title)}</h3><p>${T(feat.text)}</p><p class="c-note">${T(HLD[4])}</p>
         <button class="c-link" data-go="design" data-anchor="design-top">${T(UI.seeAll)} — ${T(UI.design)}${arrow}</button></div></article>`:""}
   </div></section>
 
@@ -2444,7 +2460,7 @@ function render(){
   document.getElementById("p-robots").innerHTML=`<div class="row justify-content-center g-4"><div class="col-xl-3 d-none d-xl-block"><nav class="toc"><p class="toc-h">${L==="th"?"รายการแข่งขัน":"Competitions"}</p>${ROBOTS.map((r,i)=>{const j=JOURNEY.find(x=>x.go==="robot-"+i&&x.kind!=="next");return `<button data-go="robots" data-anchor="robot-${i}"><span class="toc-d">${T(r.date)}</span><span class="toc-t">${j?T(j.t):T(r.title)}</span></button>`}).join("")}</nav></div><div class="col-lg-9 col-xl-8 stack"><nav class="toc-chips d-xl-none" aria-label="${L==="th"?"รายการแข่งขัน":"Competitions"}">${ROBOTS.map((r,i)=>{const j=JOURNEY.find(x=>x.go==="robot-"+i&&x.kind!=="next");return `<button data-go="robots" data-anchor="robot-${i}">${j?T(j.t):T(r.title)}</button>`}).join("")}</nav>${ROBOTS.map((r,i)=>post(r).replace("<article",`<article data-anchor="robot-${i}"`)).join("")}</div></div>`;
 
   /* projects */
-  document.getElementById("p-projects").innerHTML=`<div class="row g-3 g-lg-4">${PROJECTS.map(p=>{
+  document.getElementById("p-projects").innerHTML=`<div class="row g-3 g-lg-4">${PROJECTS.map((p,pi)=>{
     const k=grp([p.img,...(p.more||[])].filter(Boolean).map(s=>({src:s,t:T(p.title)})));
     if(p.layout==="smart")return `<div class="col-12"><article class="card proj-smart" data-anchor="smart" data-item="Project: Smart Classroom AI">
       <div class="proj-smart-media">
@@ -2469,10 +2485,10 @@ function render(){
       <div class="specs">${p.tags.map(t=>`<span class="chip">${t}</span>`).join("")}</div>
       ${p.pdf?`<a class="btn btn-soft pdf-btn" href="${p.pdf}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>${L==="th"?"อ่านรายงานฉบับเต็ม (PDF)":"Read the full report (PDF)"}</a>`:""}`;
     /* the featured project with a video: video + photos on the left, the story on the right (wide screens) */
-    if(p.featured&&p.video) return `<div class="col-12"><article class="card proj-feat" data-item="Project: ${typeof p.title==="string"?p.title:p.title.en}">
+    if(p.featured&&p.video) return `<div class="col-12"><article class="card proj-feat" data-anchor="project-${pi}" data-item="Project: ${typeof p.title==="string"?p.title:p.title.en}">
       <div class="pf-media">${pMedia}${pMore}</div><div class="pf-body">${pBody}</div>
     </article></div>`;
-    return `<div class="${p.featured?"col-12":"col-md-6"}"><article class="card h-100" data-item="Project: ${typeof p.title==="string"?p.title:p.title.en}">
+    return `<div class="${p.featured?"col-12":"col-md-6"}"><article class="card h-100" data-anchor="project-${pi}" data-item="Project: ${typeof p.title==="string"?p.title:p.title.en}">
       ${pMedia}
       ${pBody}
       ${pMore}
@@ -3548,7 +3564,7 @@ document.addEventListener("visibilitychange",()=>{ if(document.hidden) stFlush(t
 /* ---------- private statistics page: tap the profile photo 5 times ---------- */
 let stTaps=[];
 document.addEventListener("click",e=>{ if(!e.target.closest(".avatar,.brand i,.c-portrait,.m-me"))return; const now=Date.now();
-  stTaps=stTaps.filter(x=>now-x<3000); stTaps.push(now); if(stTaps.length>=5){ stTaps=[]; openStats(); } });
+  stTaps=stTaps.filter(x=>now-x<3000); stTaps.push(now); if(stTaps.length>=5){ stTaps=[]; openPick(); } });
 const esc=x=>String(x==null?"":x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 const EV_TH={search:"ค้นหา",share:"แชร์ลิงก์",page_view:"เปิดหมวด",section_time:"อยู่ในหมวด",scroll_depth:"เลื่อนถึง",item_view:"ดู",timeline_click:"กดไทม์ไลน์",highlight_click:"กดผลงานเด่น",
   contents_click:"กดสารบัญ",image_open:"เปิดรูป",video_play:"เล่นวิดีโอ",model_interact:"หมุนโมเดล 3D",resume_download:"ดาวน์โหลด Resume",contact_email:"กดติดต่อ/อีเมล",
@@ -3569,11 +3585,40 @@ function openStats(){
   key?loadStats(key):loginForm("");
 }
 function closeStats(){ const b=document.getElementById("stats"); if(b) b.remove(); document.body.style.overflow=""; }
+/* ---------- content back-office (admin.js is only downloaded when the owner opens it) ---------- */
+const ADMIN_API="https://script.google.com/macros/s/AKfycbyaQYh-IGYu8KCABrK6AkdD-6G1PDqqfaFTAc08FEEmIIlK-1eEX7YYRSWiARDK37Gj/exec"; /* ← Apps Script web app of the content back-end */
+const ADMIN_VER="1";
+window.TK_ADMIN={api:ADMIN_API,
+  setOwner(){ OWNER=true; stQ.length=0; try{ localStorage.setItem("tk_notrack","1"); }catch(e){} },
+  openStats(){ openStats(); }};
+function openAdmin(){
+  if(window.TKAdmin){ TKAdmin.open(); return; }
+  const sc=document.createElement("script"); sc.src="admin.js?v="+ADMIN_VER;
+  sc.onload=()=>window.TKAdmin&&TKAdmin.open();
+  sc.onerror=()=>{ sc.remove(); alert("โหลดหลังบ้านไม่สำเร็จ (admin.js) — ตรวจอินเทอร์เน็ต หรืออัปโหลดไฟล์ admin.js ขึ้น GitHub แล้วหรือยัง"); };
+  document.head.appendChild(sc);
+}
+function openPick(){
+  if(document.getElementById("admPick")) return;
+  const m=document.createElement("div"); m.id="admPick";
+  m.innerHTML=`<div class="ap-bg"></div><div class="ap-box" role="dialog" aria-label="เมนูเจ้าของเว็บ"><b>เมนูเจ้าของเว็บ</b>
+    <button type="button" data-k="content"><span>✏️</span><span><b>จัดการเนื้อหา</b><small>โพสต์ รูป โปรไฟล์ แปลภาษา</small></span></button>
+    <button type="button" data-k="stats"><span>📊</span><span><b>สถิติผู้เข้าชม</b><small>ใครเข้ามาดู ดูอะไรบ้าง</small></span></button>
+    <button type="button" class="ap-x" data-k="x">ปิด</button></div>`;
+  const shut=()=>{ m.remove(); removeEventListener("keydown",onKey); };
+  const onKey=e=>{ if(e.key==="Escape") shut(); };
+  m.addEventListener("click",e=>{ const b=e.target.closest("[data-k]"); if(!b&&!e.target.classList.contains("ap-bg")) return; shut();
+    if(b&&b.dataset.k==="content") openAdmin(); else if(b&&b.dataset.k==="stats") openStats(); });
+  addEventListener("keydown",onKey);
+  document.body.appendChild(m);
+  setTimeout(()=>{ const f=m.querySelector("[data-k=content]"); if(f) f.focus({preventScroll:true}); },40);
+}
 function loginForm(err){
   const box=document.getElementById("stats");
   box.innerHTML=`<div class="st-in"><form class="st-login" id="stLogin"><h2>🔒 หน้าสถิติ</h2><input type="password" id="stKey" placeholder="รหัสผ่าน" autocomplete="current-password">
-    <div class="st-err">${esc(err)}</div><button type="submit">เข้าสู่ระบบ</button><button type="button" id="stClose">ปิด</button></form></div>`;
+    <div class="st-err">${esc(err)}</div><button type="submit">เข้าสู่ระบบ</button><button type="button" id="stClose">ปิด</button><button type="button" id="stAdm">✏️ ไปหน้าจัดการเนื้อหา</button></form></div>`;
   box.querySelector("#stClose").onclick=closeStats;
+  box.querySelector("#stAdm").onclick=()=>{ closeStats(); openAdmin(); };
   box.querySelector("#stLogin").onsubmit=e=>{ e.preventDefault(); loadStats(box.querySelector("#stKey").value.trim()); };
   setTimeout(()=>{ const k=box.querySelector("#stKey"); if(k) k.focus(); },50);
 }
@@ -3631,7 +3676,7 @@ function renderStats(range){
   box.innerHTML=`<div class="st-in">
    <div class="st-top"><h2>📊 สถิติผู้เข้าชม</h2><div style="display:flex;gap:6px;flex-wrap:wrap">
      <select id="stRange"><option value="1">วันนี้</option><option value="7">7 วัน</option><option value="30">30 วัน</option><option value="all">ทั้งหมด</option></select>
-     <button id="stRefresh">รีเฟรช</button><button id="stCsv">CSV</button><button id="stOut">ออกจากระบบ</button><button id="stClose">✕ ปิด</button></div></div>
+     <button id="stRefresh">รีเฟรช</button><button id="stCsv">CSV</button><button id="stAdm">✏️ เนื้อหา</button><button id="stOut">ออกจากระบบ</button><button id="stClose">✕ ปิด</button></div></div>
    ${stHealthHTML()}
    <p class="st-note">📵 เบราว์เซอร์นี้ถูกตั้งเป็น "เครื่องของเจ้าของเว็บ" ตั้งแต่เข้าหน้านี้ — การเปิดเว็บจากเบราว์เซอร์นี้จะ<b>ไม่ถูกนับ</b>เป็นผู้เข้าชม (ทั้งที่นี่และ Google Analytics) · ถ้าจะทดสอบว่าระบบนับได้ไหม ให้เปิดลิงก์ในโหมดไม่ระบุตัวตน หรือจากเครื่อง/แอปอื่น เช่น เปิดในแชต LINE</p>
    <details class="st-box st-admin"><summary>⚙️ ตั้งค่าเว็บ — เกรดเฉลี่ย / ล้างประวัติการเข้าชม</summary>
@@ -3676,6 +3721,7 @@ function renderStats(range){
   q("#stRefresh").onclick=()=>{ let k=""; try{ k=localStorage.getItem("tk_dash_key")||""; }catch(e){} loadStats(k); };
   q("#stOut").onclick=()=>{ try{ localStorage.removeItem("tk_dash_key"); }catch(e){} loginForm(""); };
   q("#stClose").onclick=closeStats;
+  q("#stAdm").onclick=()=>{ closeStats(); openAdmin(); };
   const stKey=()=>{ try{ return localStorage.getItem("tk_dash_key")||""; }catch(e){ return ""; } };
   const api=params=>fetch(STATS_URL+(STATS_URL.includes("?")?"&":"?")+new URLSearchParams(Object.assign({key:stKey()},params)),{cache:"no-store"}).then(r=>r.json());
   q("#stSave").onclick=async()=>{ const m=q("#stCfgMsg"), g=parseFloat(String(q("#stGpa").value).replace(",",".")), t=parseInt(q("#stTerms").value,10);
@@ -4047,7 +4093,7 @@ function mRender(){
 
   /* ---------- HOME ---------- */
   const nm=T(ME.name).split(" "), first=nm.shift(), rest=nm.join(" ");
-  const HL=homeHL();
+  const HL=homeHL(), fIdx=Math.max(0,ROBOTS.findIndex(x=>x.id===TKC.featured.post)), HLm=HL.filter(h=>h[2]!=="robots:robot-"+fIdx);
   const pk=grp(PHOTOS.slice(0,6).map(s=>({src:s})));
   const skIc=[MI.code,MI.term,MI.chip,MI.cube];
   document.getElementById("p-home").innerHTML=`
@@ -4070,10 +4116,10 @@ function mRender(){
   </div>
 
   <section class="m-sec">${mHead(th?"ผลงานเด่น":"Highlights")}
-    <div class="m-feat" id="mFeat">${HL.slice(1).map(([c,ico,tab,t,sub])=>{ const [g,a]=tab.split(":");
+    <div class="m-feat" id="mFeat">${HLm.map(([c,ico,tab,t,sub])=>{ const [g,a]=tab.split(":");
       return `<button class="mf" data-go="${g}" data-anchor="${a}" data-name="${mQ(t.en)}"><span class="mf-img"><img src="${TH(HL_PIC[tab]||P+"wrg-team.jpg")}" loading="lazy" decoding="async" onerror="thumbFail(this)" alt=""></span>
         <span class="mf-b"><span class="m-k">${T(UI[g])}</span><h3>${T(t)}</h3><p>${T(sub)}</p></span></button>`; }).join("")}</div>
-    <div class="m-dots" id="mDots">${HL.slice(1).map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>
+    <div class="m-dots" id="mDots">${HLm.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>
   </section>
 
   <section class="m-sec">${mHead(th?"เส้นทางการแข่งขัน":"Competition journey",th?"ปี 2567 ถึง 2569 ล่าสุดอยู่บนสุด":"2024 to 2026, newest first")}
@@ -4107,7 +4153,7 @@ function mRender(){
       const tt=T(p.title), name=typeof p.title==="string"?p.title:p.title.en, n=[p.img,...(p.more||[])].filter(Boolean).length;
       const media=p.video?`<div class="mp-vid"><video controls preload="none" playsinline ${p.video.poster?`poster="${p.video.poster}"`:""} data-item="Project: ${mQ(name)}"><source src="${p.video.src}" type="video/mp4"></video></div>`
         :p.img?`<div class="mc-cover"><img src="${TH(p.img)}" loading="lazy" decoding="async" onerror="thumbFail(this)" alt="">${n>1?`<span class="mc-n">${MI.cam}${n}</span>`:""}</div>`:"";
-      return `<article class="m-card m-proj"${p.layout==="smart"?' data-anchor="smart"':""} data-det="proj:${i}" data-item="Project: ${mQ(name)}">${media}
+      return `<article class="m-card m-proj"${p.layout==="smart"?' data-anchor="smart"':` data-anchor="project-${i}"`} data-det="proj:${i}" data-item="Project: ${mQ(name)}">${media}
         <div class="mc-b">${p.badge?`<span class="m-badge">${MI.trophy}<span>${T(p.badge)}</span></span>`:""}<h3 data-qt>${tt}</h3>${postedHTML(p.posted)}<p class="mt">${T(p.text)}</p>
         ${p.tags&&p.tags.length?`<div class="m-tags">${p.tags.map(t=>`<span class="m-tag">${t}</span>`).join("")}</div>`:""}</div>
         <div class="mc-more"><span>${th?"ดูรายละเอียดโครงงาน":"Project details"}</span>${MI.chev}</div></article>`; }).join("")}</div>`;
@@ -4359,7 +4405,9 @@ addEventListener("keydown",e=>{ if(e.key==="Escape"&&isM()) mCloseSheet(); });
     const g=e.target.closest("[data-go][data-anchor]");
     if(g){ const a=g.dataset.anchor, m=/^robot-(\d+)$/.exec(a);
       if(m){ e.preventDefault(); e.stopPropagation(); show("robot",+m[1]); return; }
-      if(g.dataset.go==="projects"&&a==="smart"){ const i=PROJECTS.findIndex(p=>p.layout==="smart"); if(i>=0){ e.preventDefault(); e.stopPropagation(); show("proj",i); } } }
+      if(g.dataset.go==="projects"&&a==="smart"){ const i=PROJECTS.findIndex(p=>p.layout==="smart"); if(i>=0){ e.preventDefault(); e.stopPropagation(); show("proj",i); } }
+      const pm=/^project-(\d+)$/.exec(a);
+      if(g.dataset.go==="projects"&&pm&&PROJECTS[+pm[1]]){ e.preventDefault(); e.stopPropagation(); show("proj",+pm[1]); } }
   },true);
 
   /* ---------- "More" sheet: drag it down to close (a quick flick is enough) ---------- */
