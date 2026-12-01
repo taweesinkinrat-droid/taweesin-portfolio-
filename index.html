@@ -414,7 +414,7 @@ main{overflow-x:clip} /* the sideways slide never makes the page scroll horizont
   background:rgba(10,14,18,.62);border:1px solid rgba(34,211,238,.35);color:#cffafe;font:600 .72rem/1 inherit;cursor:pointer;
   transition:background .2s,border-color .2s,transform .2s}
 .stl-full svg{width:13px;height:13px}
-.stl-full:hover{background:rgba(34,211,238,.18);border-color:var(--cyan);transform:scale(1.04)}
+@media (hover:hover){.stl-full:hover{background:rgba(34,211,238,.18);border-color:var(--cyan);transform:scale(1.04)}}
 .stl-full:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 @media (min-width:701px){.stl-full{display:inline-flex}}
 html.sm-open,html.sm-open body{overflow:hidden}
@@ -443,12 +443,12 @@ html.sm-open,html.sm-open body{overflow:hidden}
 .pr-grid.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .pr-grid img{width:100%;aspect-ratio:992/1403;object-fit:cover;display:block;border-radius:10px;cursor:zoom-in;background:var(--card-2);
   box-shadow:0 0 0 1px rgba(255,255,255,.08);transition:transform .25s,box-shadow .25s}
-.pr-grid img:hover{transform:translateY(-2px);box-shadow:0 0 0 1.5px var(--cyan)}
+@media (hover:hover){.pr-grid img:hover{transform:translateY(-2px);box-shadow:0 0 0 1.5px var(--cyan)}}
 /* recap-video button inside a competition post */
 .post-vid{display:flex;align-items:center;gap:14px;width:100%;margin:12px 0 4px;padding:10px;border-radius:14px;text-align:left;cursor:pointer;
   border:1px solid rgba(34,211,238,.32);background:linear-gradient(135deg,rgba(34,211,238,.10),rgba(34,211,238,.03));color:inherit;font:inherit;
   transition:border-color .2s,background .2s,transform .2s}
-.post-vid:hover{border-color:var(--cyan);background:linear-gradient(135deg,rgba(34,211,238,.17),rgba(34,211,238,.05))}
+@media (hover:hover){.post-vid:hover{border-color:var(--cyan);background:linear-gradient(135deg,rgba(34,211,238,.17),rgba(34,211,238,.05))}}
 .post-vid:active{transform:scale(.99)}
 .post-vid:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .pv-img{position:relative;flex:0 0 clamp(120px,34%,200px);aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
@@ -456,7 +456,7 @@ html.sm-open,html.sm-open body{overflow:hidden}
 .pv-play{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;display:grid;place-items:center;
   background:rgba(6,9,12,.62);border:1.5px solid rgba(255,255,255,.75);color:#fff;transition:transform .2s,background .2s,color .2s}
 .pv-play svg{width:18px;height:18px;margin-left:2px}
-.post-vid:hover .pv-play{transform:scale(1.08);background:var(--cyan);color:#06222b;border-color:var(--cyan)}
+@media (hover:hover){.post-vid:hover .pv-play{transform:scale(1.08);background:var(--cyan);color:#06222b;border-color:var(--cyan)}}
 .pv-len{position:absolute;right:6px;bottom:6px;font-size:.7rem;font-weight:700;padding:1px 6px;border-radius:6px;background:rgba(0,0,0,.72);color:#fff}
 .pv-txt{min-width:0;display:flex;flex-direction:column;gap:3px}
 .pv-txt b{color:var(--cyan);font-size:.95rem;line-height:1.35}
@@ -484,7 +484,7 @@ ul.dots li::marker{color:var(--cyan)}
 .vid-poster{position:absolute;inset:0;cursor:pointer;background:#000}
 .vid-poster img{width:100%;height:100%;object-fit:cover;display:block;opacity:.75}
 .vid-play{position:absolute;inset:0;margin:auto;width:60px;height:60px;border-radius:50%;background:rgba(17,20,23,.75);border:2px solid var(--cyan);display:flex;align-items:center;justify-content:center;color:var(--cyan);transition:transform .15s,background .15s}
-.vid-poster:hover .vid-play{transform:scale(1.08);background:var(--cyan);color:#06222b}
+@media (hover:hover){.vid-poster:hover .vid-play{transform:scale(1.08);background:var(--cyan);color:#06222b}}
 .vid-play svg{width:24px;height:24px;margin-left:3px}
 
 /* timeline */
@@ -499,7 +499,7 @@ ul.dots li::marker{color:var(--cyan)}
 .lb .cap{margin-top:12px;text-align:center;max-width:720px;padding:0 50px}
 .lb .cap span{color:var(--muted);font-size:.85rem}
 .lb-btn{position:absolute;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:1.4rem;color:#fff}
-.lb-btn:hover{background:rgba(255,255,255,.2)}
+@media (hover:hover){.lb-btn:hover{background:rgba(255,255,255,.2)}}
 .lb-close{top:calc(14px + env(safe-area-inset-top));right:14px}.lb-prev{left:14px;top:50%;transform:translateY(-50%)}.lb-next{right:14px;top:50%;transform:translateY(-50%)}
 @media (max-width:600px){.lb-prev,.lb-next{top:auto;bottom:calc(18px + env(safe-area-inset-bottom));transform:none}.lb .cap{padding:0 56px}}
 
@@ -518,8 +518,8 @@ footer .priv{flex-basis:100%;font-size:.72rem;color:#6f7d88;opacity:.85}
 /* motion polish — GSAP drives it when available; plain CSS transitions are the fallback */
 .intro .cover-img,.intro .head,.intro .tabs .tab,.intro .tab-ink{opacity:0}
 /* scroll-reveal runs as a CSS transition → the GPU animates it, the main thread stays free for scrolling */
-.reveal{transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
-.reveal:not(.in){opacity:0;transform:translateY(18px)}
+.reveal{transition:opacity .45s cubic-bezier(.23,1,.32,1),transform .45s cubic-bezier(.23,1,.32,1)}
+.reveal:not(.in){opacity:0;transform:translateY(12px)}
 .card.reveal.done{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
 .cert.reveal.done{transition:border-color .2s,transform .2s ease,box-shadow .2s ease}
 @media (hover:hover){
@@ -581,7 +581,7 @@ footer .priv{flex-basis:100%;font-size:.72rem;color:#6f7d88;opacity:.85}
 .j-arrow{position:absolute;top:2px;z-index:3;width:38px;height:38px;border-radius:50%;display:none;place-items:center;
   background:rgba(26,31,37,.92);border:1px solid var(--line-2);color:var(--text);box-shadow:0 6px 16px -6px #000;transition:opacity .2s,border-color .2s,color .2s}
 .j-arrow svg{width:18px;height:18px}
-.j-arrow:hover{border-color:var(--cyan);color:var(--cyan)}
+@media (hover:hover){.j-arrow:hover{border-color:var(--cyan);color:var(--cyan)}}
 .j-arrow.l{left:-6px}.j-arrow.r{right:-6px}
 @media (hover:hover) and (pointer:fine){.j-wrap.can-l .j-arrow.l,.j-wrap.can-r .j-arrow.r{display:grid}
   .j-wrap.scrollable .j-track{cursor:grab}.j-wrap.dragging .j-track{cursor:grabbing;scroll-snap-type:none}
@@ -589,10 +589,10 @@ footer .priv{flex-basis:100%;font-size:.72rem;color:#6f7d88;opacity:.85}
 .j-track.at-end{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--pad));mask-image:linear-gradient(90deg,transparent 0,#000 var(--pad))}
 .j-list{--n:7;--col:150px;list-style:none;position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;width:100%;min-width:calc(var(--n) * var(--col) + (var(--n) - 1) * 8px)}
 .j-line{position:absolute;left:calc(100% / 14);right:calc(100% / 14);top:22px;height:3px;border-radius:3px;background:var(--line)}
-.j-line i{position:absolute;inset:0;border-radius:inherit;transform-origin:0 50%;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.22,.61,.36,1) .15s;
-  background:linear-gradient(90deg,var(--cyan) 0%,var(--cyan-2) 55%,var(--gold) 100%);box-shadow:0 0 12px rgba(34,211,238,.45)}
+.j-line i{position:absolute;inset:0;border-radius:inherit;transform-origin:0 50%;transform:scaleX(0);transition:transform .8s cubic-bezier(.23,1,.32,1) .1s;
+  background:linear-gradient(270deg,var(--cyan) 0%,var(--cyan-2) 55%,var(--gold) 100%);box-shadow:0 0 12px rgba(34,211,238,.45)}
 .journey.in .j-line i,.journey:not(.reveal) .j-line i{transform:scaleX(1)}
-.j-item{scroll-snap-align:start;position:relative;opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i) * 90ms + .1s)}
+.j-item{scroll-snap-align:start;position:relative;opacity:0;transform:translateY(12px);transition:opacity .4s ease,transform .4s cubic-bezier(.23,1,.32,1);transition-delay:calc(var(--i) * 50ms + .05s)}
 .journey.in .j-item,.journey:not(.reveal) .j-item{opacity:1;transform:none}
 .j-item button{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:0 4px 8px;border-radius:14px}
 .j-dot{position:relative;z-index:1;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.25rem;margin-bottom:6px;
@@ -621,7 +621,7 @@ footer .priv{flex-basis:100%;font-size:.72rem;color:#6f7d88;opacity:.85}
 .toc-h{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px 14px}
 .toc button{position:relative;display:block;width:100%;text-align:left;padding:8px 10px 8px 14px;border-radius:0 10px 10px 0;transition:background .2s,color .2s}
 .toc button::before{content:"";position:absolute;left:-2px;top:8px;bottom:8px;width:2px;border-radius:2px;background:transparent;transition:background .2s,box-shadow .2s}
-.toc button:hover{background:rgba(255,255,255,.03)}
+@media (hover:hover){.toc button:hover{background:rgba(255,255,255,.03)}}
 .toc button.on{background:var(--cyan-soft)}
 .toc button.on::before{background:var(--cyan);box-shadow:0 0 10px rgba(34,211,238,.8)}
 .toc-d{display:block;font-size:.72rem;font-weight:700;color:var(--muted)}
@@ -719,7 +719,7 @@ footer .priv{flex-basis:100%;font-size:.72rem;color:#6f7d88;opacity:.85}
 
 /* ---------- photos in cards settle in (slight zoom-out) as the card appears ---------- */
 .card.reveal:not(.in) .pics img,.card.reveal:not(.in) .media-top img{transform:scale(1.1)}
-@media (hover:none){.pics img,.media-top img{transition:transform .9s cubic-bezier(.22,.61,.36,1)}}
+@media (hover:none){.pics img,.media-top img{transition:transform .35s cubic-bezier(.23,1,.32,1)}}
 
 /* ---------- highlight icons bob in one after another ---------- */
 .card.reveal.in .hl-ico{animation:icoIn .6s cubic-bezier(.34,1.56,.64,1) both}
@@ -806,7 +806,7 @@ footer .priv{flex-basis:100%;font-size:.72rem;color:#6f7d88;opacity:.85}
 @keyframes badgeShine{from{transform:translateX(-130%) skewX(-20deg)}to{transform:translateX(270%) skewX(-20deg)}}
 
 /* ---------- card heading accent grows in with the card ---------- */
-.card h2::before{transform-origin:50% 100%;transition:transform .6s cubic-bezier(.22,.61,.36,1) .25s}
+.card h2::before{transform-origin:50% 100%;transition:transform .35s cubic-bezier(.23,1,.32,1) .1s}
 .card.reveal:not(.in) h2::before{transform:scaleY(0)}
 
 /* ---------- name rises letter by letter (grapheme-safe for Thai) ---------- */
@@ -822,7 +822,7 @@ footer .priv{flex-basis:100%;font-size:.72rem;color:#6f7d88;opacity:.85}
    row can never squash the tapped button (overflow:hidden did, and the tap landed on the next chip) */
 .rpl{position:relative;overflow:clip}
 @supports not (overflow:clip){.rpl{overflow:hidden}}
-.rpl-dot{position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.28);transform:scale(0);animation:rpl .55s ease-out forwards}
+.rpl-dot{position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.28);transform:scale(.2);animation:rpl .5s cubic-bezier(.23,1,.32,1) forwards}
 .tab.on .rpl-dot,.btn-cyan .rpl-dot,.mb-cur .rpl-dot{background:rgba(6,34,43,.25)}
 @keyframes rpl{to{transform:scale(1);opacity:0}}
 
@@ -937,7 +937,7 @@ footer .priv{flex-basis:100%;font-size:.72rem;color:#6f7d88;opacity:.85}
 .tab-search{flex:0 0 auto;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:999px;color:var(--muted);
   background:var(--card);border:1px solid var(--line);font-size:.85rem;transition:color .15s,border-color .15s}
 .tab-search svg{width:18px;height:18px}
-.tab-search:hover{color:var(--cyan);border-color:var(--cyan)}
+@media (hover:hover){.tab-search:hover{color:var(--cyan);border-color:var(--cyan)}}
 .qs-foot kbd{font:600 .7rem/1 inherit;padding:3px 6px;border-radius:6px;background:var(--card-2);border:1px solid var(--line-2);color:#c7d2da}
 .tab-search .ts-t{font-weight:600}
 @media (max-width:1439.98px){.tab-search .ts-t{display:none}.tab-search{width:40px;padding:0;justify-content:center}}
@@ -1045,7 +1045,7 @@ body{background:transparent}
   box-shadow:0 6px 24px -4px rgba(34,211,238,.9),0 0 0 4px rgba(34,211,238,.14)}
 #tabs.scrubbing .tab.on:not(.hot){color:var(--muted)}
 #tabs.scrubbing .tab.hot{color:#06222b}
-#tabs .tab{transition:background .15s,color .15s,border-color .15s,transform .2s cubic-bezier(.34,1.56,.64,1)}
+#tabs .tab{transition:background .15s,color .15s,border-color .15s,transform .16s cubic-bezier(.23,1,.32,1)}
 #tabs.scrubbing .tab.hot{transform:translateY(-1px) scale(1.04)}
 @media (max-width:700px){
   #bnav{touch-action:none}
@@ -1114,7 +1114,7 @@ img[src*="tbn1-trophy"]{object-position:50% 12%!important}
 .pc .nav-lang button{padding:6px 10px;border-radius:999px;font-size:.76rem}
 .nav-resume{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:999px;font-size:.84rem;font-weight:700;color:#06222b;
   background:var(--cyan);box-shadow:0 6px 18px -8px rgba(34,211,238,.8);transition:transform .15s,background-color .15s}
-.nav-resume:hover{background:var(--cyan-2)}
+@media (hover:hover){.nav-resume:hover{background:var(--cyan-2)}}
 .nav-resume svg{width:17px;height:17px}
 .pc .tab-search{height:38px}
 @media (max-width:1359.98px){.pc #brandName{display:none}.pc .nav-resume span{display:none}.pc .nav-resume{width:38px;padding:0;justify-content:center}}
@@ -1747,9 +1747,9 @@ html.md-open,html.md-open body{overflow:hidden}
 .md-back:active{background:rgba(92,203,255,.12);transform:scale(.96)}
 .md-tt{flex:1;min-width:0;font-size:.95rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(.4rem);transition:opacity .18s ease,transform .22s var(--m-ease)}
 .md-p.ttl .md-tt{opacity:1;transform:none}
-.md-sc{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(2rem + env(safe-area-inset-bottom))}
+.md-sc{flex:1;touch-action:pan-y pinch-zoom;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(2rem + env(safe-area-inset-bottom))}
 .md-gal{position:relative}
-.mg-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.mg-track{display:flex;touch-action:pan-x pan-y pinch-zoom;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .mg-track::-webkit-scrollbar{display:none}
 .mg-s{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/3;background:var(--m-s2)}
 .mg-s img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1831,6 +1831,16 @@ html[lang=th] .c-label{font-size:.86rem}
   border:2px solid rgba(255,255,255,.25);border-top-color:#fff;animation:lbSpin .7s linear infinite}
 @keyframes lbSpin{to{transform:rotate(360deg)}}
 .cine.cine-in .c-hero-txt>:nth-child(6){animation-delay:.48s}
+/* tablets & touch laptops: things you tap give a small, quick squeeze */
+@media (hover:none){
+  :is(.hl-item,.j-item>button,.toc-chips button,.filter,.cert,.post-vid,.vid-poster,.tab,.lang button,.j-arrow,.tab-search,.nav-resume){
+    transition:transform .16s cubic-bezier(.23,1,.32,1),color .15s ease,background-color .15s ease,border-color .15s ease,opacity .15s ease}
+  :is(.hl-item,.cert,.post-vid):active{transform:scale(.985)}
+  :is(.j-item>button,.toc-chips button,.filter,.tab,.lang button,.j-arrow,.tab-search,.nav-resume):active{transform:scale(.95)}
+  :is(.pr-grid img,.pics img,.media-top img):active{transform:scale(.98)}
+  #p-design .card,#p-design .card:active{transform:none}
+}
+@media (hover:none) and (prefers-reduced-motion:reduce){ :is(.hl-item,.cert,.post-vid,.j-item>button,.toc-chips button,.filter,.tab,.lang button,.j-arrow,.tab-search,.nav-resume,.pr-grid img,.pics img,.media-top img):active{transform:none} }
 </style>
 </head>
 <body>
@@ -2485,10 +2495,10 @@ function cine(HL){
 function journey(){
   const ico={gold:"🏆",royal:"👑",medal:"🥇",intl:"🌏",next:FLAG["🇯🇵"]};
   return `<div class="card journey" data-anchor="journey" data-item="Home: Competition journey"><div class="card-head"><h2>${L==="th"?"เส้นทางการแข่งขัน":"Competition journey"}</h2>
-    <span class="j-range">${L==="th"?"2567 → <b>2569</b>":"2024 → <b>2026</b>"}</span></div>
+    <span class="j-range">${L==="th"?"<b>2569</b> ย้อนถึง 2567":"<b>2026</b> back to 2024"}</span></div>
     <div class="j-wrap"><button class="j-arrow l" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
     <button class="j-arrow r" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
-    <div class="j-track"><ol class="j-list" style="--n:${JOURNEY.length}"><li class="j-line" aria-hidden="true"><i></i></li>${JOURNEY.map((j,i)=>`<li class="j-item k-${j.kind}" style="--i:${i}">
+    <div class="j-track"><ol class="j-list" style="--n:${JOURNEY.length}"><li class="j-line" aria-hidden="true"><i></i></li>${JOURNEY.slice().reverse().map((j,i)=>`<li class="j-item k-${j.kind}" style="--i:${i}">
       <button data-go="robots" data-anchor="${j.go}" data-name="${j.t.en}"><span class="j-dot">${ico[j.kind]}</span><span class="j-date">${T(j.date)}</span><b>${T(j.t)}</b><small>${T(j.s)}</small>
       ${j.kind==="next"?`<span class="j-next-tag">${L==="th"?"ถัดไป":"Next"}</span>`:""}</button></li>`).join("")}</ol></div></div></div>`;
 }
@@ -3321,7 +3331,7 @@ function runSplash(){
   };
   let skipped=false; const skip=()=>{ skipped=true; exit(); };
   sp.addEventListener("click",skip); addEventListener("keydown",skip,{once:true});
-  setTimeout(exit,Math.max(0,1900-(performance.now()-t0)));
+  setTimeout(exit,Math.max(0,(document.documentElement.classList.contains("pc")?1900:1100)-(performance.now()-t0)));
 }
 
 /* ---------- while the page is scrolling ----------
@@ -3365,8 +3375,9 @@ let heroVisible=true;
 new IntersectionObserver(([e])=>{ heroVisible=e.isIntersecting; document.querySelector(".hero").classList.toggle("off",!e.isIntersecting); }).observe(document.querySelector(".hero"));
 function sweep(el){ if(!el)return; el.classList.remove("sweep"); void el.offsetWidth; el.classList.add("sweep");
   el.addEventListener("animationend",()=>el.classList.remove("sweep"),{once:true}); }
-if(!REDUCED_FX) setInterval(()=>{ if(!heroVisible||document.hidden)return;
-  sweep(document.querySelector(".pill.top")); const n=document.querySelector(".who h1.shine"); if(n) setTimeout(()=>sweep(n),900); },6500);
+if(!REDUCED_FX){ let swept=false;           /* one sheen after the intro; a repeating one only pulls the eye away */
+  const once=setInterval(()=>{ if(swept){ clearInterval(once); return; } if(!heroVisible||document.hidden)return; swept=true;
+    sweep(document.querySelector(".pill.top")); const n=document.querySelector(".who h1.shine"); if(n) setTimeout(()=>sweep(n),900); },3500); }
 /* timeline animations pause while the card is off-screen */
 let jIO=null, jEl=null;
 function watchJourney(){ const j=document.querySelector(".journey"); if(!j||j===jEl)return; jEl=j;
@@ -4490,6 +4501,7 @@ addEventListener("keydown",e=>{ if(e.key==="Escape"&&isM()) mCloseSheet(); });
   function hide(){
     if(!open) return; open=false;
     det.classList.remove("open"); document.documentElement.classList.remove("md-open"); P_.style.transform="";
+    const bgEl=det.querySelector(".md-bg"); if(bgEl) bgEl.style.opacity="";
     det.querySelectorAll("video").forEach(v=>v.pause());
     hideT=setTimeout(()=>{ det.setAttribute("aria-hidden","true"); SC.innerHTML=""; },340);
   }
@@ -4504,14 +4516,37 @@ addEventListener("keydown",e=>{ if(e.key==="Escape"&&isM()) mCloseSheet(); });
   });
   addEventListener("keydown",e=>{ if(e.key==="Escape"&&open&&!($("lb")||{}).classList?.contains("open")) close(); });
   SC.addEventListener("scroll",()=>{ const h=SC.querySelector(".md-title"); if(h) P_.classList.toggle("ttl",h.getBoundingClientRect().bottom<det.querySelector(".md-top").getBoundingClientRect().bottom+4); },{passive:true});
-  /* swipe from the left edge to go back (iPhone home-screen app has no browser gesture) */
-  let sx=0, sy=0, st=0, dx=0, drag=false;
-  P_.addEventListener("touchstart",e=>{ const t=e.touches[0]; if(t.clientX>28) return; drag=true; sx=t.clientX; sy=t.clientY; st=Date.now(); dx=0; P_.style.transition="none"; },{passive:true});
-  P_.addEventListener("touchmove",e=>{ if(!drag) return; const t=e.touches[0]; dx=Math.max(0,t.clientX-sx);
-    if(Math.abs(t.clientY-sy)>40&&dx<20){ drag=false; P_.style.transition=""; P_.style.transform=""; return; }
-    P_.style.transform=`translateX(${dx}px)`; },{passive:true});
-  P_.addEventListener("touchend",()=>{ if(!drag) return; drag=false; P_.style.transition="";
-    const v=dx/Math.max(1,Date.now()-st); if(dx>P_.clientWidth*.33||v>.5) close(); else P_.style.transform=""; });
+  /* swipe right anywhere to go back (TikTok-style). The direction is locked after a few pixels,
+     so scrolling up and down is never hijacked. On the photo strip the swipe only takes over when
+     you are already on the first photo; otherwise it changes photos as usual. */
+  const BG_=det.querySelector(".md-bg");
+  let sx=0, sy=0, st=0, dx=0, mode=0;           /* mode: 0 undecided, 1 dragging the page, -1 not ours */
+  P_.addEventListener("touchstart",e=>{
+    if(e.touches.length>1){ mode=-1; return; }
+    const t=e.touches[0], tg=e.target;
+    sx=t.clientX; sy=t.clientY; st=Date.now(); dx=0; mode=0;
+    if(tg.closest("video,.md-vid,input,textarea")) mode=-1;
+    const tr=tg.closest(".mg-track"); if(tr&&tr.scrollLeft>2) mode=-1;
+  },{passive:true});
+  P_.addEventListener("touchmove",e=>{
+    if(mode<0) return; const t=e.touches[0], mx=t.clientX-sx, my=t.clientY-sy;
+    if(mode===0){
+      if(Math.abs(mx)<8&&Math.abs(my)<8) return;
+      if(mx>0&&mx>Math.abs(my)*1.2){ mode=1; P_.style.transition="none"; if(BG_) BG_.style.transition="none"; }
+      else{ mode=-1; return; }
+    }
+    if(e.cancelable) e.preventDefault();
+    dx=Math.max(0,mx); const w=P_.clientWidth||innerWidth;
+    P_.style.transform=`translateX(${dx}px)`; if(BG_) BG_.style.opacity=String(Math.max(0,1-dx/w*.9));
+  },{passive:false});
+  const swipeEnd=()=>{
+    if(mode!==1){ mode=0; return; } mode=0;
+    P_.style.transition=""; if(BG_) BG_.style.transition="";
+    const v=dx/Math.max(1,Date.now()-st), w=P_.clientWidth||innerWidth;
+    if(dx>w*.33||(v>.3&&dx>30)) close();                 /* hide() carries the slide + fade on from here */
+    else{ P_.style.transform=""; if(BG_) BG_.style.opacity=""; }
+  };
+  P_.addEventListener("touchend",swipeEnd); P_.addEventListener("touchcancel",swipeEnd);
 
   /* open the detail screen instead of jumping to the card */
   addEventListener("click",e=>{
