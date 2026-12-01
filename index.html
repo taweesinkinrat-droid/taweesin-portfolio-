@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded",function(){var n=document.getElemen
 addEventListener("load",function(){ if(!window.__siteReady){ document.documentElement.classList.remove("intro");
   var d=document.createElement("div"); d.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;padding:12px 16px;border-radius:12px;background:#7f1d1d;color:#fff;font:600 14px/1.5 sans-serif;text-align:center";
   d.textContent="⚠ ไฟล์ index.html ไม่ครบ (ถูกตัดตอนอัปโหลด) — กรุณาอัปโหลดไฟล์ใหม่ด้วยปุ่ม Upload files"; document.body.appendChild(d); } });
-(function(){var h=document.documentElement;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+(function(){var h=document.documentElement;if(/[?&]preview=1/.test(location.search))return;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   if(matchMedia("(max-width:700px), (max-height:520px) and (pointer:coarse) and (orientation:landscape)").matches)return; /* phones: no opening splash — straight to the content */
   var seen=false;try{seen=sessionStorage.getItem("tkSplash")==="1"}catch(e){}
   h.classList.add("intro"); if(!seen) h.classList.add("splash");
@@ -765,6 +765,8 @@ footer .priv{flex-basis:100%;font-size:.72rem;color:#6f7d88;opacity:.85}
 #stats .st-adm-danger{padding-top:12px;margin-top:6px;border-top:1px solid #232b33}
 #stats .st-msg{font-size:.82rem;color:#8796a1}#stats .st-msg.ok{color:#86efac}#stats .st-msg.bad{color:#fca5a5}
 #stats .st-err{color:#fca5a5;font-size:.85rem;min-height:1.2em}
+html.me-fp :is(.avatar,.brand i,.post-head .av,.ab-me i,.c-portrait i,.mh-photo,.mi-photo){background-position:var(--me-photo-pos)!important}
+html.me-cfp .cover-img{background-position:var(--me-cover-pos)!important}
 #admPick{position:fixed;inset:0;z-index:5050;display:flex;align-items:center;justify-content:center;padding:16px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
 #admPick .ap-bg{position:absolute;inset:0;background:rgba(3,6,9,.6);animation:apFade .2s ease}
 #admPick .ap-box{position:relative;width:100%;max-width:340px;display:grid;gap:8px;padding:16px;border-radius:18px;background:#121920;border:1px solid #222c35;color:#e6edf2;
@@ -1101,7 +1103,7 @@ details.feat[open] summary::before{transform:rotate(45deg)}
 @media (min-width:701px){.toc-chips{--chip-top:var(--tabs-h,76px);margin:0 0 4px;padding:8px 0 12px}}
 .stack>.toc-chips+*{margin-top:4px}
 /* portrait photos in a landscape tile: keep the face in frame */
-img[src*="tbn1-trophy"]{object-position:50% 12%!important}
+img[src*="tbn1-trophy"]:not([style*="object-position"]){object-position:50% 12%!important}
 /* featured video project: two columns on wide screens (shorter page, smaller video to scroll past) */
 .proj-feat{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 @media (max-width:991.98px){.proj-feat .pf-media{display:contents}.proj-feat .proj-video{order:1}.proj-feat .pf-body{order:2}.proj-feat .pf-media>.pics{order:3}}
@@ -1978,9 +1980,13 @@ html[lang=th] .c-label{font-size:.86rem}
 
 <!-- all portfolio content (posts, photos, profile) — written by the back-office -->
 <script src="data/content.js"></script>
-<script>(function(){ var c=window.TK_CONTENT; if(!c||!c.me) return; var st=document.documentElement.style;
+<script>/* back-office preview (only inside the back-office's own frame): show the edits that are not saved yet */
+try{ if(/[?&]preview=1/.test(location.search)&&window.parent!==window&&parent.TKAdmin&&parent.TKAdmin.previewData){ window.TK_CONTENT=parent.TKAdmin.previewData(); } }catch(e){}</script>
+<script>(function(){ var c=window.TK_CONTENT; if(!c||!c.me) return; var h=document.documentElement, st=h.style, f=c.focus||{};
   if(c.me.photo) st.setProperty("--me-photo",'url("'+c.me.photo+'")');
-  if(c.me.cover) st.setProperty("--me-cover",'url("'+c.me.cover+'")'); })();</script>
+  if(c.me.cover) st.setProperty("--me-cover",'url("'+c.me.cover+'")');
+  if(f[c.me.photo]){ st.setProperty("--me-photo-pos",f[c.me.photo]); h.classList.add("me-fp"); }
+  if(f[c.me.cover]){ st.setProperty("--me-cover-pos",f[c.me.cover]); h.classList.add("me-cfp"); } })();</script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
   integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 <!-- GSAP (core only, ~28 KB gzipped): intro, scroll-reveal stagger, parallax, lightbox -->
@@ -2004,6 +2010,14 @@ if(!TKC||!TKC.me||!Array.isArray(TKC.robots)){
   throw new Error("data/content.js missing");
 }
 const P = "images/photos/", C = "images/certs/";
+/* focus points picked in the back-office ("where the face is"), applied to every cropped copy of that photo */
+const FOCUS = TKC.focus || {};
+(function(){ if(!Object.keys(FOCUS).length) return;
+  const key=s=>String(s||"").split("?")[0].replace(/^images\/thumbs\/(photos|certs)\//,"images/$1/");
+  const one=im=>{ if(im.style.objectPosition) return; const f=FOCUS[key(im.getAttribute("src"))]; if(f&&getComputedStyle(im).objectFit==="cover") im.style.objectPosition=f; };
+  new MutationObserver(ms=>{ for(const m of ms) for(const n of m.addedNodes) if(n.nodeType===1){ if(n.tagName==="IMG") one(n); else n.querySelectorAll("img").forEach(one); } })
+    .observe(document.documentElement,{childList:true,subtree:true});
+  addEventListener("DOMContentLoaded",()=>document.querySelectorAll("img").forEach(one)); })();
 
 const ME = TKC.me;
 
@@ -2250,7 +2264,7 @@ function cine(HL){
         <div class="c-badges">${ME.badges.filter(b=>!b.th.includes("🇯🇵")).slice(0,2).map((b,i)=>`<span class="pill${i===0?" top":""}">${flagify(T(b))}</span>`).join("")}</div>
         <div class="c-cta"><a class="btn btn-cyan" href="mailto:${ME.email}">${T(UI.contact)}</a>
           <button class="btn btn-soft" data-resume><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Resume</button></div>
-        ${(()=>{ const F=TKC.featured, fi=Math.max(0,ROBOTS.findIndex(x=>x.id===F.post)), r=ROBOTS[fi], pos=(r.picPos||[])[0]||"50% 30%";
+        ${(()=>{ const F=TKC.featured, fi=Math.max(0,ROBOTS.findIndex(x=>x.id===F.post)), r=ROBOTS[fi], pos=(r.picPos||[])[0]||FOCUS[r.pics[0]]||"50% 30%";
           return `<button class="c-feat" data-go="robots" data-anchor="robot-${fi}" data-name="Home: WRG Japan champion card">
             <span class="cf-img"><img src="${TH(r.pics[0])}" decoding="async" fetchpriority="high" onerror="thumbFail(this)" alt="" style="object-position:${pos}"></span>
             <span class="cf-t"><span class="cf-k">🏆 ${T(F.kicker)}</span>
@@ -3440,7 +3454,7 @@ function observeReveals(){
    · open the site once with ?notrack=1 on your own devices to exclude yourself (?notrack=0 to undo)
    ===================================================================== */
 const GA_ID="G-L5HDXS2CCJ", CLARITY_ID="yshe910sr8";
-const TRACK=(function(){ try{ const q=new URLSearchParams(location.search);
+const TRACK=(function(){ try{ const q=new URLSearchParams(location.search); if(q.get("preview")==="1") return false;
   if(q.get("notrack")==="1") localStorage.setItem("tk_notrack","1");
   if(q.get("notrack")==="0") localStorage.removeItem("tk_notrack");
   return localStorage.getItem("tk_notrack")!=="1"; }catch(e){ return true; } })();
@@ -3587,7 +3601,7 @@ function openStats(){
 function closeStats(){ const b=document.getElementById("stats"); if(b) b.remove(); document.body.style.overflow=""; }
 /* ---------- content back-office (admin.js is only downloaded when the owner opens it) ---------- */
 const ADMIN_API="https://script.google.com/macros/s/AKfycbyaQYh-IGYu8KCABrK6AkdD-6G1PDqqfaFTAc08FEEmIIlK-1eEX7YYRSWiARDK37Gj/exec"; /* ← Apps Script web app of the content back-end */
-const ADMIN_VER="1";
+const ADMIN_VER="2";
 window.TK_ADMIN={api:ADMIN_API,
   setOwner(){ OWNER=true; stQ.length=0; try{ localStorage.setItem("tk_notrack","1"); }catch(e){} },
   openStats(){ openStats(); }};
@@ -3599,7 +3613,7 @@ function openAdmin(){
   document.head.appendChild(sc);
 }
 function openPick(){
-  if(document.getElementById("admPick")) return;
+  if(document.getElementById("admPick")||/[?&]preview=1/.test(location.search)) return;
   const m=document.createElement("div"); m.id="admPick";
   m.innerHTML=`<div class="ap-bg"></div><div class="ap-box" role="dialog" aria-label="เมนูเจ้าของเว็บ"><b>เมนูเจ้าของเว็บ</b>
     <button type="button" data-k="content"><span>✏️</span><span><b>จัดการเนื้อหา</b><small>โพสต์ รูป โปรไฟล์ แปลภาษา</small></span></button>
@@ -4102,7 +4116,7 @@ function mRender(){
     <div class="mi-t"><h1>${T(ME.name)}</h1><p>${th?"นักเรียนสายหุ่นยนต์และวิศวกรรม":"Robotics &amp; engineering student"}</p></div>
     <button class="mi-cv" data-resume>${MI.dl}<span>Resume</span></button>
   </section>
-  ${(()=>{ const F=TKC.featured, fi=Math.max(0,ROBOTS.findIndex(x=>x.id===F.post)), r=ROBOTS[fi], pos=(r.picPos||[])[0]||"";
+  ${(()=>{ const F=TKC.featured, fi=Math.max(0,ROBOTS.findIndex(x=>x.id===F.post)), r=ROBOTS[fi], pos=(r.picPos||[])[0]||FOCUS[r.pics[0]]||"";
     return `<button class="m-top" data-det="robot:${fi}" data-name="${mQ(r.title.en)}">
       <span class="mt-img"><img src="${TH(r.pics[0])}" decoding="async" fetchpriority="high" onerror="thumbFail(this)" alt=""${pos?` style="object-position:${pos}"`:""}></span>
       <span class="mt-b"><span class="mt-k">${MI.trophy}${T(F.kicker)}</span>

@@ -256,6 +256,30 @@ const STYLE = `
 #adm .ad-dr button{grid-column:1/-1;justify-self:start}
 #adm .ad-two{display:grid;gap:10px}
 @media (min-width:640px){#adm .ad-two{grid-template-columns:1fr 1fr}}
+#adm .ad-tile img[data-act=focus],#adm .ad-tile img[data-focus]{cursor:crosshair}
+#adm .ad-tile .fp{position:absolute;right:6px;bottom:42px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(4,35,43,.85);color:#22d3ee;font-size:.8em;pointer-events:none}
+#adm .ad-fp{max-width:640px}
+#adm .fp-stage{display:flex;justify-content:center;margin:0 0 12px;border-radius:12px;background:#0a0e12;padding:8px}
+#adm .fp-img{position:relative;display:inline-block;touch-action:none;cursor:crosshair;border-radius:8px;overflow:hidden;line-height:0}
+#adm .fp-img img{display:block;max-width:100%;max-height:min(46vh,420px);width:auto;height:auto;user-select:none;-webkit-user-select:none;pointer-events:none}
+#adm .fp-dot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.55),inset 0 0 0 2px rgba(0,0,0,.35);pointer-events:none}
+#adm .fp-dot::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#22d3ee}
+#adm .fp-prev{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;align-items:end;margin:0 0 14px}
+#adm .fp-prev figure{margin:0;display:grid;gap:4px;text-align:center;font-size:.74em;color:#8ea0ac}
+#adm .fp-prev span{display:block;overflow:hidden;border-radius:8px;background:#141b22}
+#adm .fp-prev span img{width:100%;height:100%;object-fit:cover;display:block}
+#adm .fp-prev .r169{aspect-ratio:16/9}#adm .fp-prev .r11{aspect-ratio:1}#adm .fp-prev .r34{aspect-ratio:3/4}#adm .fp-prev .rc{aspect-ratio:1;border-radius:50%}
+#adm .ad-pv{flex-direction:column;align-items:stretch;justify-content:flex-start;background:#05080b;animation:adFade .18s ease}
+#adm .pv-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));background:#0d1318;border-bottom:1px solid #1b242c}
+#adm .pv-seg{display:flex;padding:3px;border-radius:10px;background:#151c23;border:1px solid #27323c}
+#adm .pv-seg button{border:0;background:transparent;padding:6px 12px;border-radius:7px;font-size:.86em;font-weight:600;color:#9fb0bd;transition:background-color .16s ease,color .16s ease}
+#adm .pv-seg button.on{background:#22d3ee;color:#04232b}
+#adm .pv-note{flex:1;min-width:120px;font-size:.82em;color:#8ea0ac}
+#adm .pv-note b{color:#f5c451}
+#adm .pv-pc{margin:0;padding:6px 12px;font-size:.78em;color:#8ea0ac;background:#0d1318}
+#adm .pv-stage{flex:1;min-height:0;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:10px}
+#adm .pv-box{position:relative;overflow:hidden;border-radius:14px;box-shadow:0 0 0 1px #222c35,0 20px 50px rgba(0,0,0,.5);background:#111417;flex:none}
+#adm .pv-box iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#111417}
 @media (min-width:900px){#adm{font-size:16px}#adm .ad-in{padding-top:22px}}
 @media (prefers-reduced-motion:reduce){#adm *{animation:none!important;transition:none!important}}
 `;
@@ -529,7 +553,9 @@ function videoInfo(file) {
 }
 const mmss = d => d > 0 ? `${Math.floor(d / 60)}:${pad(Math.round(d % 60))}` : "";
 const prev = p => { const x = S.pend.get(p); return x && x.url ? x.url : BASE + (isImg(p) ? TH(p) : p); };
-const imgTag = p => `<img src="${esc(prev(p))}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${esc(BASE + p)}'">`;
+const focusOf = p => ((S.content && S.content.focus) || {})[p] || "";
+const imgTag = (p, pos, act) => `<img src="${esc(prev(p))}" alt="" loading="lazy" decoding="async"${pos ? ` style="object-position:${esc(pos)}"` : ""}${act || ""} onerror="this.onerror=null;this.src='${esc(BASE + p)}'">`;
+const fpBadge = pos => pos ? '<span class="fp" title="ตั้งจุดโฟกัสแล้ว">◎</span>' : "";
 
 /* every file path the content points at */
 function filesIn(c) {
@@ -624,10 +650,10 @@ function fImgs(o, path, label, opt) {
   opt = opt || {};
   const list = getP(o, path) || [];
   return `<div class="ad-f">${lab(label, opt.req)}
-    ${list.length ? `<div class="ad-imgs">${list.map((p, i) => `<div class="ad-tile">${imgTag(p)}${opt.cover && i === 0 ? '<span class="cap">ปก</span>' : ""}${S.pend.has(p) ? '<span class="new">ใหม่</span>' : ""}
+    ${list.length ? `<div class="ad-imgs">${list.map((p, i) => { const pos = (opt.pos && (getP(o, opt.pos) || [])[i]) || focusOf(p); return `<div class="ad-tile">${imgTag(p, pos, ` data-act="focus" data-src="${esc(p)}" data-p="${path}" data-i="${i}"${opt.pos ? ` data-pos="${opt.pos}"` : ""} role="button" tabindex="0" aria-label="ตั้งจุดโฟกัส"`)}${fpBadge(pos)}${opt.cover && i === 0 ? '<span class="cap">ปก</span>' : ""}${S.pend.has(p) ? '<span class="new">ใหม่</span>' : ""}
       <div class="ctl"><button type="button" data-act="imv" data-p="${path}" data-i="${i}" data-d="-1" aria-label="เลื่อนไปก่อน"${i ? "" : " disabled"}>${IC.left}</button>
       <button type="button" data-act="idel" data-p="${path}" data-i="${i}" aria-label="เอารูปนี้ออก">${IC.del}</button>
-      <button type="button" data-act="imv" data-p="${path}" data-i="${i}" data-d="1" aria-label="เลื่อนไปหลัง"${i < list.length - 1 ? "" : " disabled"}>${IC.right}</button></div></div>`).join("")}</div>` : `<p class="ad-hint" style="margin:0">ยังไม่มีรูป</p>`}
+      <button type="button" data-act="imv" data-p="${path}" data-i="${i}" data-d="1" aria-label="เลื่อนไปหลัง"${i < list.length - 1 ? "" : " disabled"}>${IC.right}</button></div></div>`; }).join("")}</div><p class="ad-hint" style="margin:6px 0 0">แตะที่รูปเพื่อตั้งจุดโฟกัส (กันหัวคนโดนตัดตอนรูปถูกครอป)</p>` : `<p class="ad-hint" style="margin:0">ยังไม่มีรูป</p>`}
     <div class="ad-add"><button type="button" class="ad-btn sm" data-act="iadd" data-p="${path}" data-dir="${opt.dir || "images/photos/"}" data-pre="${opt.pre || "img"}" data-max="${opt.max || 2000}"${opt.pos ? ` data-pos="${opt.pos}"` : ""}>＋ อัปโหลดรูป</button>
     <button type="button" class="ad-btn sm" data-act="ipick" data-p="${path}"${opt.pos ? ` data-pos="${opt.pos}"` : ""}>เลือกจากรูปที่มีในเว็บ</button></div>${hint(opt.hint)}</div>`;
 }
@@ -636,7 +662,7 @@ function fImg(o, path, label, opt) {
   opt = opt || {};
   const p = getP(o, path);
   return `<div class="ad-f">${lab(label, opt.req)}
-    ${p ? `<div class="ad-imgs" style="grid-template-columns:repeat(auto-fill,minmax(${opt.wide ? 180 : 110}px,1fr))"><div class="ad-tile${opt.wide ? " wide" : ""}">${imgTag(p)}${S.pend.has(p) ? '<span class="new">ใหม่</span>' : ""}</div></div>` : `<p class="ad-hint" style="margin:0">ยังไม่มีรูป</p>`}
+    ${p ? `<div class="ad-imgs" style="grid-template-columns:repeat(auto-fill,minmax(${opt.wide ? 180 : 110}px,1fr))"><div class="ad-tile${opt.wide ? " wide" : ""}">${imgTag(p, focusOf(p), opt.nofocus ? "" : ` data-act="focus" data-src="${esc(p)}" role="button" tabindex="0" aria-label="ตั้งจุดโฟกัส"`)}${opt.nofocus ? "" : fpBadge(focusOf(p))}${S.pend.has(p) ? '<span class="new">ใหม่</span>' : ""}</div></div>` : `<p class="ad-hint" style="margin:0">ยังไม่มีรูป</p>`}
     <div class="ad-add"><button type="button" class="ad-btn sm" data-act="i1" data-p="${path}" data-dir="${opt.dir || "images/photos/"}" data-pre="${opt.pre || "img"}" data-max="${opt.max || 2000}">${p ? "เปลี่ยนรูป" : "＋ อัปโหลดรูป"}</button>
     <button type="button" class="ad-btn sm" data-act="i1pick" data-p="${path}">เลือกจากรูปที่มีในเว็บ</button>
     ${p && !opt.req ? `<button type="button" class="ad-btn sm dng" data-act="unset" data-p="${path}">เอารูปออก</button>` : ""}</div>${hint(opt.hint)}</div>`;
@@ -720,6 +746,7 @@ function bindForm(box, obj, after) {
   };
   box.addEventListener("input", onField);
   box.addEventListener("change", onField);
+  box.addEventListener("keydown", e => { const f = e.target.closest("[data-act=focus]"); if (f && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); f.click(); } });
   box.addEventListener("click", async e => {
     const b = e.target.closest("[data-act]"); if (!b || !box.contains(b) || b.disabled) return;
     const a = b.dataset.act, path = b.dataset.p, i = +b.dataset.i;
@@ -760,6 +787,11 @@ function bindForm(box, obj, after) {
         toast("กำลังย่อรูป…", 20000);
         const g = await addImage(f, b.dataset.dir, b.dataset.pre, +b.dataset.max);
         setP(obj, path, g.path); toast("เพิ่มรูปแล้ว"); refresh();
+      } else if (a === "focus") {
+        const src = b.dataset.src, pl = b.dataset.pos && getP(obj, b.dataset.pos);
+        const cur = (Array.isArray(pl) && pl[i]) || focusOf(src);
+        const v = await pickFocus(src, cur); if (v === null) return;
+        setFocus(src, v, obj); refresh();
       } else if (a === "unset") {
         setP(obj, path, undefined); refresh();
       } else if (a === "file") {
@@ -796,6 +828,93 @@ function bindForm(box, obj, after) {
 }
 const NEWROW = {};
 
+/* where the important part of a photo is (e.g. a face): stored once per photo in content.focus and used by every crop on the site */
+function setFocus(src, v, draft) {
+  const c = S.content; c.focus = c.focus || {};
+  if (v) c.focus[src] = v; else delete c.focus[src];
+  if (!Object.keys(c.focus).length) delete c.focus;
+  /* older posts kept a per-post crop (picPos); the new focus point replaces it for this photo */
+  const clear = r => { if (!r || !Array.isArray(r.picPos) || !Array.isArray(r.pics)) return; r.pics.forEach((p, i) => { if (p === src) r.picPos[i] = null; }); if (!r.picPos.some(Boolean)) delete r.picPos; };
+  c.robots.forEach(clear); if (draft) clear(draft);
+  note("ตั้งจุดโฟกัสรูป");
+}
+const parsePos = v => { const m = /(-?\d+(?:\.\d+)?)%\s+(-?\d+(?:\.\d+)?)%/.exec(v || ""); return m ? [+m[1], +m[2]] : [50, 50]; };
+/* → "x% y%" · "" (back to the middle) · null (cancelled) */
+function pickFocus(src, cur) {
+  return new Promise(res => {
+    let [x, y] = parsePos(cur);
+    const full = S.pend.has(src) ? S.pend.get(src).url : BASE + src;
+    const shapes = [["r169", "การ์ดกว้าง"], ["r11", "สี่เหลี่ยม"], ["r34", "แนวตั้ง"], ["rc", "วงกลม"]];
+    const m = document.createElement("div"); m.className = "ad-modal";
+    m.innerHTML = `<div class="ad-sheet ad-fp" role="dialog" aria-label="ตั้งจุดโฟกัสของรูป"><h3>จุดโฟกัสของรูป</h3>
+      <p>แตะหรือลากบนรูปไปที่ส่วนสำคัญ เช่น หน้าคน — ทุกที่ที่รูปนี้ถูกครอปบนเว็บจะยึดจุดนี้ไว้</p>
+      <div class="fp-stage"><div class="fp-img" tabindex="0" aria-label="จุดโฟกัส ใช้ปุ่มลูกศรเลื่อนได้"><img src="${esc(full)}" alt="" draggable="false"><i class="fp-dot"></i></div></div>
+      <div class="fp-prev">${shapes.map(([k, t]) => `<figure><span class="${k}"><img src="${esc(full)}" alt=""></span><figcaption>${t}</figcaption></figure>`).join("")}</div>
+      <div class="bt"><button type="button" class="ad-btn" data-r>กลับไปตรงกลาง</button><span style="flex:1"></span><button type="button" class="ad-btn" data-c>ยกเลิก</button><button type="button" class="ad-btn pri" data-ok>ใช้จุดนี้</button></div></div>`;
+    const stage = $(".fp-img", m), im = $(".fp-img img", m), dot = $(".fp-dot", m), pv = $$(".fp-prev img", m);
+    const draw = () => { const v = `${Math.round(x)}% ${Math.round(y)}%`; dot.style.left = x + "%"; dot.style.top = y + "%"; pv.forEach(i => i.style.objectPosition = v); };
+    const at = e => { const r = im.getBoundingClientRect(); x = Math.min(100, Math.max(0, (e.clientX - r.left) / r.width * 100)); y = Math.min(100, Math.max(0, (e.clientY - r.top) / r.height * 100)); draw(); };
+    let drag = false;
+    stage.addEventListener("pointerdown", e => { drag = true; stage.setPointerCapture(e.pointerId); at(e); e.preventDefault(); });
+    stage.addEventListener("pointermove", e => { if (drag) at(e); });
+    const up = () => { drag = false; };
+    stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
+    stage.addEventListener("keydown", e => {
+      const k = { ArrowLeft: [-2, 0], ArrowRight: [2, 0], ArrowUp: [0, -2], ArrowDown: [0, 2] }[e.key]; if (!k) return;
+      e.preventDefault(); x = Math.min(100, Math.max(0, x + k[0])); y = Math.min(100, Math.max(0, y + k[1])); draw();
+    });
+    const done = v => { if (S.modal !== ctl) return; S.modal = null; m.remove(); res(v); };
+    const ctl = { cancel: () => done(null), el: m };
+    $("[data-c]", m).onclick = () => done(null);
+    $("[data-r]", m).onclick = () => done("");
+    $("[data-ok]", m).onclick = () => done(Math.round(x) === 50 && Math.round(y) === 50 ? "" : `${Math.round(x)}% ${Math.round(y)}%`);
+    m.addEventListener("click", e => { if (e.target === m) done(null); });
+    if (S.modal) S.modal.cancel();
+    S.modal = ctl; S.root.appendChild(m); draw();
+    setTimeout(() => stage.focus({ preventScroll: true }), 40);
+  });
+}
+
+/* ---------------- preview: the real site, with the edits that are not saved yet ---------------- */
+const PV = { mob: [390, 844, "มือถือ"], tab: [820, 1180, "แท็บเล็ต"], pc: [1366, 820, "คอม"] };
+function previewContent() {
+  const c = clone(S.content);
+  if (S.view && S.view.previewApply) S.view.previewApply(c);
+  const map = p => { const x = typeof p === "string" && S.pend.get(p); return x && x.url ? x.url : p; };
+  const walk = v => typeof v === "string" ? map(v) : Array.isArray(v) ? v.map(walk) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)])) : v;
+  const out = walk(c);
+  if (c.focus) { out.focus = {}; for (const k in c.focus) out.focus[map(k)] = c.focus[k]; }
+  return out;
+}
+function openPreview(tab) {
+  S.pvData = previewContent();
+  let dev = innerWidth >= 1100 ? "pc" : innerWidth >= 700 ? "tab" : "mob";
+  const m = document.createElement("div"); m.className = "ad-modal ad-pv";
+  m.innerHTML = `<div class="pv-top"><div class="pv-seg" role="group" aria-label="ขนาดจอ">${Object.entries(PV).map(([k, v]) => `<button type="button" data-dev="${k}">${v[2]}</button>`).join("")}</div>
+      <span class="pv-note">ตัวอย่าง · <b>ยังไม่ขึ้นเว็บ</b></span><button type="button" class="ad-btn sm" data-close>${IC.x}ปิด</button></div>
+    <p class="pv-pc" hidden>หน้าแรกแบบเลื่อนแล้วมีแอนิเมชันของคอม จะเห็นครบเมื่อเปิดดูจากคอม</p>
+    <div class="pv-stage"><div class="pv-box"><iframe title="ตัวอย่างหน้าเว็บ"></iframe></div></div>`;
+  let ifr = $("iframe", m); const stage = $(".pv-stage", m), box = $(".pv-box", m);
+  const fit = () => {
+    const [w] = PV[dev], sc = Math.min(1, (stage.clientWidth - 20) / w), h = Math.max(480, (stage.clientHeight - 20) / sc);
+    Object.assign(ifr.style, { width: w + "px", height: h + "px", transform: `scale(${sc})` });
+    Object.assign(box.style, { width: Math.round(w * sc) + "px", height: Math.round(h * sc) + "px" });
+  };
+  const load = () => {
+    $$("[data-dev]", m).forEach(b => b.classList.toggle("on", b.dataset.dev === dev));
+    $(".pv-pc", m).hidden = !(dev === "pc" && !matchMedia("(hover:hover) and (pointer:fine)").matches);
+    /* a brand-new frame each time: re-pointing an old one would add a step to the browser's Back history */
+    const f = document.createElement("iframe"); f.title = "ตัวอย่างหน้าเว็บ";
+    ifr.replaceWith(f); ifr = f;
+    fit(); f.src = BASE + "index.html?preview=1&t=" + Date.now() + "#" + (tab || "home");
+  };
+  const done = () => { if (S.modal !== ctl) return; S.modal = null; removeEventListener("resize", fit); m.remove(); S.pvData = null; };
+  const ctl = { cancel: done, el: m };
+  m.addEventListener("click", e => { const d = e.target.closest("[data-dev]"); if (d) { dev = d.dataset.dev; load(); } else if (e.target.closest("[data-close]")) done(); });
+  if (S.modal) S.modal.cancel();
+  S.modal = ctl; S.root.appendChild(m); addEventListener("resize", fit); load();
+}
+
 /* choose a picture that is already on the site (or added in this session) */
 function pickExisting(obj) {
   const all = new Set([...filesIn(S.content), ...filesIn(obj || {}), ...[...S.pend.keys()].filter(p => !S.pend.get(p).thumbOf)]);
@@ -813,6 +932,7 @@ function pickExisting(obj) {
   });
 }
 
+const TAB = { robots: "robots", projects: "projects", designs: "design", certs: "certs", videos: "videos", photos: "photos", me: "about", home: "home" };
 const errBox = errs => errs.length ? `<div class="ad-bad" data-errs><b>ยังขาดข้อมูล</b><ul>${errs.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
 
 /* ---------------- the sections ---------------- */
@@ -934,7 +1054,7 @@ function homeView() {
           ${card("me", "👤", "โปรไฟล์ & เกี่ยวกับ", "รูป ชื่อ ป้าย การศึกษา ติดต่อ")}
           ${card("home", "🏠", "หน้าแรก", "โพสต์เด่น · ผลงานเด่น · ไทม์ไลน์")}
         </div>
-        <div class="ad-acts"><button class="ad-btn pri" type="button" data-new="robots">＋ โพสต์การแข่งขันใหม่</button><span class="sp"></span>
+        <div class="ad-acts"><button class="ad-btn pri" type="button" data-new="robots">＋ โพสต์การแข่งขันใหม่</button><button class="ad-btn" type="button" data-pvh>👁 ดูตัวอย่างหน้าเว็บ</button><span class="sp"></span>
           <button class="ad-btn" type="button" data-out>ออกจากระบบ</button></div>
         <p class="ad-hint" style="margin-top:14px">เกรดเฉลี่ย (GPAX) และจำนวนภาคเรียน แก้ได้ที่ 📊 สถิติ → ⚙️ ตั้งค่าเว็บ</p>`;
     },
@@ -944,6 +1064,7 @@ function homeView() {
         if (g) { const k = g.dataset.open; go(k === "photos" ? photosView() : k === "me" ? meView() : k === "home" ? homeSetView() : listView(k)); }
         else if (nw) openEditor(nw.dataset.new, -1);
         else if (e.target.closest("[data-out]")) logout();
+        else if (e.target.closest("[data-pvh]")) openPreview("home");
       });
       const st = $("[data-stats]", S.root); if (st) st.onclick = () => { if (dirty()) { toast("บันทึกขึ้นเว็บก่อน แล้วค่อยไปหน้าสถิติ"); return; } leave(); setTimeout(() => HOOK.openStats && HOOK.openStats(), 250); };
     }
@@ -959,7 +1080,7 @@ async function logout() {
 function listView(key) {
   const sec = SEC[key]; let filt = "all";
   return {
-    title: sec.name,
+    title: sec.name, tab: TAB[key],
     html: () => {
       const list = S.content[key];
       const th = it => { const t = sec.thumb(it); return t ? (t.startsWith("yt:") ? `<img src="https://i.ytimg.com/vi/${esc(t.slice(3))}/mqdefault.jpg" alt="">` : imgTag(t)) : sec.icon; };
@@ -998,16 +1119,18 @@ function openEditor(key, idx) {
     title: (isNew ? "เพิ่ม" : "แก้ไข") + sec.noun,
     acts: `<button class="ad-btn sm" type="button" data-trall>${IC.tr}แปลช่องที่ว่าง</button>`,
     dirty: () => JSON.stringify(d) !== start,
+    previewApply: c => { const x = clone(d); if (sec.fix) sec.fix(x); const y = cleanAll(x); if (isNew) c[key].unshift(y); else c[key][idx] = y; },
     html: () => `${errBox(errs)}
       ${sec.form(d)}
       <div class="ad-acts">${isNew ? "" : `<button class="ad-btn dng" type="button" data-del>ลบ${sec.noun}นี้</button>`}<span class="sp"></span>
-        <button class="ad-btn" type="button" data-keep>เก็บไว้ก่อน</button><button class="ad-btn pri" type="button" data-pubnow>บันทึกขึ้นเว็บเลย</button></div>`,
+        <button class="ad-btn" type="button" data-pv>👁 ดูตัวอย่าง</button><button class="ad-btn" type="button" data-keep>เก็บไว้ก่อน</button><button class="ad-btn pri" type="button" data-pubnow>บันทึกขึ้นเว็บเลย</button></div>`,
     wire: box => {
       bindForm(box, d, el => sec.onField && sec.onField(el, d, box));
       const tra = $("[data-trall]", S.root); if (tra) tra.onclick = () => trAll(d, box, tra);
       $("[data-keep]", box).onclick = () => keep(false);
       $("[data-pubnow]", box).onclick = () => keep(true);
       const del = $("[data-del]", box); if (del) del.onclick = () => remove();
+      $("[data-pv]", box).onclick = () => openPreview(TAB[key]);
     }
   };
   async function keep(publishNow) {
@@ -1095,19 +1218,22 @@ async function trAll(obj, box, btn) {
 /* ---------------- photos gallery ---------------- */
 function photosView() {
   return {
-    title: "รูปภาพ",
+    title: "รูปภาพ", tab: "photos",
     html: () => {
       const ph = S.content.photos;
-      return `<p class="ad-note">แก้ที่นี่มีผลทันทีในหลังบ้าน (ยังไม่ขึ้นเว็บจนกว่าจะกดบันทึก) · ★ = แสดงในแถบรูปเลื่อนของหน้าแรก (คอม) · ‹ › = เลื่อนลำดับ</p>
+      return `<p class="ad-note">แก้ที่นี่มีผลทันทีในหลังบ้าน (ยังไม่ขึ้นเว็บจนกว่าจะกดบันทึก) · ★ = แสดงในแถบรูปเลื่อนของหน้าแรก (คอม) · ‹ › = เลื่อนลำดับ · แตะรูป = ตั้งจุดโฟกัส</p>
         <div class="ad-add" style="margin:0 0 14px"><button type="button" class="ad-btn pri" data-add>＋ เพิ่มรูป (เลือกได้หลายรูป)</button><span style="flex:1"></span><small style="color:#7f909c;align-self:center">${ph.length} รูป</small></div>
-        <div class="ad-imgs">${ph.map((p, i) => `<div class="ad-tile">${imgTag(p.src)}${S.pend.has(p.src) ? '<span class="new">ใหม่</span>' : ""}
+        <div class="ad-imgs">${ph.map((p, i) => `<div class="ad-tile">${imgTag(p.src, focusOf(p.src), ` data-focus="${esc(p.src)}" role="button" tabindex="0" aria-label="ตั้งจุดโฟกัส"`)}${fpBadge(focusOf(p.src))}${S.pend.has(p.src) ? '<span class="new">ใหม่</span>' : ""}
           <div class="ctl"><button type="button" data-mv="${i}" data-d="-1" aria-label="เลื่อนไปก่อน"${i ? "" : " disabled"}>${IC.left}</button>
           <button type="button" data-home="${i}" class="${p.home ? "on" : ""}" aria-label="แสดงในหน้าแรก">★</button>
           <button type="button" data-del="${i}" aria-label="ลบรูปนี้">${IC.del}</button>
           <button type="button" data-mv="${i}" data-d="1" aria-label="เลื่อนไปหลัง"${i < ph.length - 1 ? "" : " disabled"}>${IC.right}</button></div></div>`).join("")}</div>`;
     },
     wire: box => {
+      const fcs = async el => { const src = el.dataset.focus, v = await pickFocus(src, focusOf(src)); if (v !== null) { setFocus(src, v); refresh(); } };
+      box.addEventListener("keydown", e => { const f = e.target.closest("[data-focus]"); if (f && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); fcs(f); } });
       box.addEventListener("click", async e => {
+        const fe = e.target.closest("[data-focus]"); if (fe) { fcs(fe); return; }
         const ph = S.content.photos, b = e.target.closest("button"); if (!b) return;
         if (b.hasAttribute("data-add")) {
           const files = await pickFiles("image/*", true); if (!files.length) return;
@@ -1160,9 +1286,11 @@ function meView() {
       ${fBi(d, "about", "เกี่ยวกับผม (หน้าเกี่ยวกับ)", { area: true, rows: 5 })}
       ${fBi(d, "aboutShort", "เกี่ยวกับผม แบบสั้น", { area: true, rows: 3 })}
       ${fArea(d, "skills", "ทักษะ / เครื่องมือ", { t: "tags", rows: 1, hint: "คั่นด้วยจุลภาค ( , ) · ลำดับแรก ๆ จะได้ไอคอนในมือถือ" })}
-      <div class="ad-acts"><span class="sp"></span><button class="ad-btn" type="button" data-keep>เก็บไว้ก่อน</button><button class="ad-btn pri" type="button" data-pubnow>บันทึกขึ้นเว็บเลย</button></div>`,
+      <div class="ad-acts"><span class="sp"></span><button class="ad-btn" type="button" data-pv>👁 ดูตัวอย่าง</button><button class="ad-btn" type="button" data-keep>เก็บไว้ก่อน</button><button class="ad-btn pri" type="button" data-pubnow>บันทึกขึ้นเว็บเลย</button></div>`,
+    previewApply: c => { c.me = cleanAll(clone(d)); },
     wire: box => {
       bindForm(box, d);
+      $("[data-pv]", box).onclick = () => openPreview("about");
       const tra = $("[data-trall]", S.root); if (tra) tra.onclick = () => trAll(d, box, tra);
       $("[data-keep]", box).onclick = () => keep(false); $("[data-pubnow]", box).onclick = () => keep(true);
     }
@@ -1208,8 +1336,10 @@ function homeSetView() {
       <p class="ad-note">เรียงจาก <b>เก่า → ใหม่</b> (แถวล่างสุด = ล่าสุด) · บนเว็บจะแสดงล่าสุดก่อน</p>
       ${fRows(d, "journey", "", (p) => `<div class="ad-two">${fSel(d, p + ".post", "โพสต์ที่ลิงก์ไป", robotOpts(), { req: true })}${fSel(d, p + ".kind", "ไอคอน", KIND)}</div>
         ${fBi(d, p + ".date", "ช่วงเวลา", { ph: "ส.ค. 2569" })}${fBi(d, p + ".t", "หัวข้อ", { req: true })}${fBi(d, p + ".s", "ข้อความรอง", { area: true, rows: 2 })}`, { add: "เพิ่มจุดในไทม์ไลน์", name: (j, i) => (i + 1) + ". " + (thOf(j.t) || "จุดใหม่") })}
-      <div class="ad-acts"><span class="sp"></span><button class="ad-btn" type="button" data-keep>เก็บไว้ก่อน</button><button class="ad-btn pri" type="button" data-pubnow>บันทึกขึ้นเว็บเลย</button></div>`,
+      <div class="ad-acts"><span class="sp"></span><button class="ad-btn" type="button" data-pv>👁 ดูตัวอย่าง</button><button class="ad-btn" type="button" data-keep>เก็บไว้ก่อน</button><button class="ad-btn pri" type="button" data-pubnow>บันทึกขึ้นเว็บเลย</button></div>`,
+    previewApply: c => { const x = cleanAll(clone(d)); c.featured = x.featured; c.highlights = x.highlights; c.journey = x.journey; },
     wire: box => {
+      $("[data-pv]", box).onclick = () => openPreview("home");
       bindForm(box, d, el => {
         const m = /^highlights\.(\d+)\.type$/.exec(el.dataset.b);
         if (m) { const h = d.highlights[+m[1]]; if (h.type === "robot") h.ref = S.content.robots[0].id; else if (h.type === "project") h.ref = S.content.projects[0].id; else delete h.ref; }
@@ -1242,8 +1372,8 @@ function bar(state) {
   if (dirty() && S.content && S.view && !(S.view.dirty)) {
     b.hidden = false; b.className = "ad-bar";
     b.innerHTML = `<div class="t"><b>● มีการแก้ไขที่ยังไม่ขึ้นเว็บ${S.log.length > 1 ? ` (${S.log.length} อย่าง)` : ""}</b><small>${esc(S.log[S.log.length - 1] || "แก้ไขเนื้อหา")}</small></div>
-      <button class="ad-btn ghost" type="button" data-undo>ยกเลิก</button><button class="ad-btn pri" type="button" data-pub>บันทึกขึ้นเว็บ</button>`;
-    $("[data-pub]", b).onclick = publish; $("[data-undo]", b).onclick = undoAll; barH(); return;
+      <button class="ad-btn ghost" type="button" data-undo>ยกเลิก</button><button class="ad-btn" type="button" data-pv>👁 ตัวอย่าง</button><button class="ad-btn pri" type="button" data-pub>บันทึกขึ้นเว็บ</button>`;
+    $("[data-pub]", b).onclick = publish; $("[data-undo]", b).onclick = undoAll; $("[data-pv]", b).onclick = () => openPreview(S.view && S.view.tab); barH(); return;
   }
   if (S.pub && !dirty()) {
     const p = S.pub; b.hidden = false;
@@ -1275,6 +1405,7 @@ async function publish() {
   const uploaded = [];
   try {
     const content = S.content, now = filesIn(content);
+    if (content.focus) { for (const k in content.focus) if (!now.has(k)) delete content.focus[k]; if (!Object.keys(content.focus).length) delete content.focus; }
     /* 1) new files that are actually used */
     const need = [...S.pend.keys()].filter(p => { const x = S.pend.get(p); return !x.sha && (now.has(p) || (x.thumbOf && now.has(x.thumbOf))); });
     const total = need.reduce((a, p) => a + S.pend.get(p).blob.size, 0) || 1; let sent = 0;
@@ -1351,7 +1482,7 @@ function livePill() {
 
 /* ---------------- public entry ---------------- */
 window.TKAdmin = {
-  version: 1,
+  version: 2,
   open() {
     if (S.root) return;
     mount();
@@ -1360,6 +1491,7 @@ window.TKAdmin = {
     S.token = tokGet();
     if (S.token) start(); else swap(loginView(""));
   },
+  previewData: () => S.pvData ? clone(S.pvData) : null,
   _state: S
 };
 })();
