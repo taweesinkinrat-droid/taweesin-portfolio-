@@ -2,7 +2,7 @@
    Plain data only: every page of the site is built from this file. */
 window.TK_CONTENT = {
  "version": 1,
- "updated": "2026-12-01T20:30",
+ "updated": "2026-12-01T22:33",
  "me": {
   "name": {
    "th": "ทวีสิน กลิ่นรัตน์",
@@ -1394,6 +1394,15 @@ window.TK_CONTENT = {
  ],
  "videos": [
   {
+   "id": "yt-vNJi34Wg2lc",
+   "posted": "2026-12-01T22:32",
+   "title": {
+    "th": "สวัสดีครับ",
+    "en": "hello"
+   },
+   "yt": "vNJi34Wg2lc"
+  },
+  {
    "id": "yt-5nXI_DJKMcY",
    "posted": "2026-11-29T21:09",
    "title": {
@@ -1923,5 +1932,6 @@ window.TK_CONTENT = {
     "en": "Hit the Box (Senior) · plus three runner-up awards — Chiba, Japan"
    }
   }
- ]
+ ],
+ "rev": "b1668d73"
 };
