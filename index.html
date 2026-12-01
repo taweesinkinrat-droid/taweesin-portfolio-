@@ -436,6 +436,7 @@ html.sm-open,html.sm-open body{overflow:hidden}
 .post-res{margin:14px 0 4px}
 .pr-h{font-size:.82rem;font-weight:700;letter-spacing:.02em;color:var(--muted);margin:0 0 8px}
 .pr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,210px));gap:10px}
+.pr-grid.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .pr-grid img{width:100%;aspect-ratio:992/1403;object-fit:cover;display:block;border-radius:10px;cursor:zoom-in;background:var(--card-2);
   box-shadow:0 0 0 1px rgba(255,255,255,.08);transition:transform .25s,box-shadow .25s}
 .pr-grid img:hover{transform:translateY(-2px);box-shadow:0 0 0 1.5px var(--cyan)}
@@ -1557,6 +1558,7 @@ html.m :is(.mf,.mj,.m-cert,.ms-row,.ms-a,.m-btn,.mt-ic,.mt-brand,.m-all,.m-cta,.
 html.m .post-res{margin:.95rem 0 0}
 html.m .pr-h{font-size:.74rem;margin-bottom:.45rem}
 html.m .pr-grid{grid-template-columns:repeat(3,1fr);gap:.4rem}
+html.m .pr-grid.n4{grid-template-columns:repeat(2,1fr)}
 html.m .pr-grid img{border-radius:.5rem}
 html.m .post-vid{margin:.95rem 0 0;padding:.5rem;gap:.7rem;border-radius:.8rem}
 html.m .pv-img{flex:0 0 7.4rem;border-radius:.55rem}
@@ -1628,10 +1630,11 @@ html.m .toast{bottom:calc(var(--m-nav) + env(safe-area-inset-bottom) + .8rem)}
 html.m{--m-bg:#0b1426;--m-s1:#111d33;--m-s2:#172741;--m-s3:#1e3152;--m-ln:rgba(140,175,230,.14);--m-ln2:rgba(140,175,230,.26);
   --m-tx:#edf4fd;--m-mu:#9fb0c9;--m-fa:#6c7f9b;--m-ac:#5ccbff;--m-ac2:#8b93ff;--m-mint:#52e5c4;--m-gold:#f7c95c;
   --m-mono:"TK Sans","IBM Plex Sans Thai",system-ui,sans-serif;--m-ease:cubic-bezier(.23,1,.32,1);--m-drawer:cubic-bezier(.32,.72,0,1)}
-html.m body{background:
-  radial-gradient(60rem 30rem at 110% -10%,rgba(92,203,255,.11),transparent 60%),
-  radial-gradient(40rem 30rem at -20% 30%,rgba(139,147,255,.08),transparent 60%),
-  var(--m-bg) fixed!important}
+html.m body{background:var(--m-bg)!important}
+/* the soft glow sits on its own fixed layer: painted once, never repainted while scrolling */
+html.m body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60rem 30rem at 110% -10%,rgba(92,203,255,.11),transparent 60%),
+             radial-gradient(40rem 30rem at -20% 30%,rgba(139,147,255,.08),transparent 60%)}
 /* plain type everywhere: no spaced-out caps, no code font in labels */
 html.m :is(.m-k,.m-txt h3,.m-st b,.mc-d,.mj-t i,.ms-h,.mc-chip,.md-chip,.m-tag,.mt-txt small,.mc-n,.mt-lang button,.m-badge){letter-spacing:0!important;text-transform:none!important;font-family:var(--m-mono)!important;font-variant-numeric:tabular-nums}
 html.m :is(.m-k,.m-txt h3,.m-st b){font-size:.74rem;font-weight:600}
@@ -1640,7 +1643,7 @@ html.m .mt-txt small{font-size:.7rem;font-weight:500}
 html.m .m-tag{font-size:.72rem;font-weight:500;background:rgba(140,175,230,.06)}
 
 /* ---------- top bar ---------- */
-html.m .mtop{background:rgba(11,20,38,.86);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);
+html.m .mtop{background:#0b1426;
   transition:transform .28s var(--m-ease),border-color .2s}
 html.mt-hide.m .mtop{transform:translateY(-100%)}
 html.m .mt-txt{position:relative}
@@ -1659,7 +1662,7 @@ html.m .m-sec .m-ph h2{font-size:1.2rem}
 html.m .m-ph p{font-size:.84rem;margin-top:.25rem}
 
 /* ---------- bottom navigation: tonal pill ---------- */
-html.m .mnav{background:rgba(11,20,38,.9);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
+html.m .mnav{background:#0c1729}
 html.m .mn::before{display:none}
 html.m .mn{color:var(--m-fa)}
 html.m .mn-i{position:relative;display:grid;place-items:center;width:3.5rem;height:1.95rem;border-radius:1rem;font-style:normal}
@@ -1672,7 +1675,7 @@ html.m .mn.on .mn-i::before{opacity:1;transform:none}
 html.m .mn.on span{font-weight:600}
 
 /* ---------- page change follows the tab direction ---------- */
-html.m .panel.on{animation:mSlide .26s var(--m-ease) both}
+html.m .panel.on{animation:mSlide .26s var(--m-ease) backwards}
 @keyframes mSlide{from{opacity:0;transform:translateX(var(--mdx,0px))}to{opacity:1;transform:none}}
 
 /* ---------- home: one-row intro, champion first ---------- */
@@ -1730,10 +1733,10 @@ html.md-open,html.md-open body{overflow:hidden}
 .md-bg{position:absolute;inset:0;background:rgba(3,7,16,.55);opacity:0;transition:opacity .3s ease}
 .mdet.open .md-bg{opacity:1}
 .md-p{position:absolute;inset:0;max-width:36rem;margin:0 auto;display:flex;flex-direction:column;background:var(--m-bg);
-  box-shadow:-24px 0 48px -12px rgba(0,0,0,.6);transform:translateX(100%);transition:transform .34s var(--m-drawer);will-change:transform}
+  box-shadow:-24px 0 48px -12px rgba(0,0,0,.6);transform:translateX(100%);transition:transform .34s var(--m-drawer)}
 .mdet.open .md-p{transform:translateX(0)}
 .md-top{flex:0 0 auto;position:relative;z-index:2;display:flex;align-items:center;gap:.4rem;height:calc(var(--m-top) + env(safe-area-inset-top));
-  padding:env(safe-area-inset-top) .6rem 0 .35rem;background:rgba(11,20,38,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+  padding:env(safe-area-inset-top) .6rem 0 .35rem;background:#0b1426;border-bottom:1px solid transparent;transition:border-color .2s}
 .md-p.ttl .md-top{border-bottom-color:var(--m-ln)}
 .md-back{flex:0 0 auto;display:inline-flex;align-items:center;gap:.1rem;height:2.4rem;padding:0 .7rem 0 .3rem;border:0;border-radius:999px;background:none;color:var(--m-ac);font-size:.95rem;font-weight:600}
 .md-back svg{width:1.4rem;height:1.4rem}
@@ -1778,6 +1781,27 @@ html.m :is(.mf,.mj,.m-cert,.ms-row,.m-card[data-det],.m-top):active{transform:sc
   html.m :is(.m-btn,.mt-ic,.mf,.mj,.m-cert,.ms-a,.ms-row,.m-all,.m-cta,.mch,.m-card[data-det],.m-top,.mst,.mi-cv):active{transform:none}
   html.m :is(.mc-cover,.mf-img,.mce-img,.m-gal>span,.m-mini,.mg-s,.mt-img,.pv-img,.vid,.m-pics):has(img:not(.ok)){animation:none}
 }
+/* ---------- post time ---------- */
+time.pt{position:relative;display:inline-flex;align-items:center;gap:.3em;font-size:.78rem;line-height:1.3;font-weight:500;color:var(--mut,#8b98a9);
+  cursor:default;outline:none;border-radius:4px;-webkit-tap-highlight-color:transparent;white-space:nowrap;font-variant-numeric:tabular-nums}
+time.pt svg{width:.95em;height:.95em;flex:0 0 auto;opacity:.85}
+time.pt::after{content:attr(data-full);position:absolute;left:-2px;bottom:calc(100% + 7px);z-index:30;white-space:nowrap;
+  padding:6px 10px;border-radius:8px;background:#0f1a2c;border:1px solid rgba(148,180,230,.28);color:#e9f1fb;
+  font-size:12px;font-weight:500;line-height:1.35;box-shadow:0 8px 24px -8px rgba(0,0,0,.6);
+  opacity:0;transform:translateY(4px);transition:opacity .15s ease,transform .18s cubic-bezier(.23,1,.32,1);pointer-events:none}
+@media (hover:hover) and (pointer:fine){ time.pt:hover::after{opacity:1;transform:none;transition-delay:.25s,.25s} }
+time.pt:focus-visible::after,time.pt.show::after{opacity:1;transform:none}
+time.pt:focus-visible{box-shadow:0 0 0 2px rgba(92,203,255,.45)}
+.pt-line{margin:2px 0 6px}
+.post-head small time.pt{font-size:inherit}
+.srow.when span{font-variant-numeric:tabular-nums}
+html.m time.pt{color:var(--m-fa);font-size:.74rem}
+html.m .mc-b>time.pt,html.m .m-3d time.pt,html.m .m-vid time.pt{margin-top:.3rem}
+html.m .md-h time.pt{display:flex;width:max-content;margin:-.15rem 0 .6rem}
+html.m .mc-b>time.pt,html.m .m3-b>time.pt{display:flex;width:max-content}
+html.m .mv-pt{padding:0 1rem .85rem;margin-top:-.35rem}
+html.m .mc-b>time.pt+.mc-res{margin-top:.4rem}
+@media (prefers-reduced-motion:reduce){ time.pt::after{transition:none} }
 </style>
 </head>
 <body>
@@ -1919,7 +1943,7 @@ const ME = {
   tagline:{th:"นักเรียนสาย Robotics & Engineering · ออกแบบ สร้าง และเขียนโปรแกรมหุ่นยนต์ด้วยตัวเอง",en:"Robotics & engineering student · I design, build and program my own robots"},
   story:{th:"ความสนใจด้านการเขียนโปรแกรมของผมชัดขึ้นตอนได้ร่วมแข่งหุ่นยนต์ช่วง ม.2 การเขียนโค้ดสั่งหุ่นให้ทำตามที่ออกแบบ ลองผิดลองถูกจนมันทำงานได้จริง ทำให้ผมสนุกและอยากเรียนรู้ต่อ จนกลายเป็นแรงผลักดันสู่[[เส้นทางวิศวกรรม]] ที่ผสานโค้ด วงจร และกลไกเข้าด้วยกัน",
          en:"My interest in programming became clear when I joined a robotics competition in Grade 8. Writing code that made a robot do what I designed — testing, fixing and finally seeing it work — got me hooked, and it's what drives me toward [[engineering]] — where code, circuits and mechanisms come together."},
-  badges:[{th:"🏆 ชนะเลิศ WRG Thailand 2026",en:"🏆 Champion — WRG Thailand 2026"},{th:"👑 ถ้วยพระราชทาน TO BE NUMBER ONE",en:"👑 Royal Trophy — TO BE NUMBER ONE"},{th:"🇯🇵 ตัวแทนประเทศไทย → WRG ญี่ปุ่น",en:"🇯🇵 Team Thailand → WRG Japan"}],
+  badges:[{th:"🏆 แชมป์นานาชาติ WRG Japan 2026",en:"🏆 International Champion — WRG Japan 2026"},{th:"🏆 ชนะเลิศ WRG Thailand 2026",en:"🏆 Champion — WRG Thailand 2026"},{th:"👑 ถ้วยพระราชทาน TO BE NUMBER ONE",en:"👑 Royal Trophy — TO BE NUMBER ONE"},{th:"🇯🇵 ตัวแทนประเทศไทย WRG Japan 2026",en:"🇯🇵 Team Thailand — WRG Japan 2026"}],
 };
 
 /* GPA + number of semesters: editable from the private stats page (stored in the Apps Script back-end).
@@ -1950,33 +1974,33 @@ const STORY_LABEL={
   problem:{th:"ปัญหา",en:"PROBLEM"}, did:{th:"สิ่งที่ทำ",en:"WHAT I BUILT"}
 };
 const ROBOTS = [
-  {date:{th:"16–19 พ.ย. 2569",en:"Nov 16–19, 2026"}, medal:"gold",
+  {posted:"2026-11-29T21:09", date:{th:"16–19 พ.ย. 2569",en:"Nov 16–19, 2026"}, medal:"gold",
    title:{th:"ชนะเลิศระดับนานาชาติ World Robot Games (WRG) Japan 2026 — Hit the Box (Senior)",en:"International Champion — World Robot Games (WRG) Japan 2026, Hit the Box (Senior)"},
-   text:{th:"ไปแข่งในฐานะตัวแทนประเทศไทยที่ Chibagin Arena เมืองชิบะ ประเทศญี่ปุ่น ได้รางวัลชนะเลิศ Hit the Box ประเภท Senior จาก 30 ทีม รองชนะเลิศอันดับ 2 iBEAM Battle จาก 42 ทีม และรองชนะเลิศอันดับ 3 iBEAM Robot จาก 31 ทีม",
-         en:"Representing Thailand at Chibagin Arena in Chiba, Japan, I won Hit the Box (Senior) out of 30 teams, took 2nd runner-up in iBEAM Battle out of 42 teams, and 3rd runner-up in iBEAM Robot out of 31 teams."},
+   text:{th:"ไปแข่งในฐานะตัวแทนประเทศไทยที่ Chibagin Arena เมืองชิบะ ประเทศญี่ปุ่น ได้รางวัลชนะเลิศ Hit the Box ประเภท Senior จาก 30 ทีม รองชนะเลิศอันดับ 2 iBEAM Battle จาก 42 ทีม รองชนะเลิศอันดับ 3 iBEAM Robot จาก 31 ทีม และรองชนะเลิศอันดับ 4 Line Formula (Senior) จาก 20 ทีม",
+         en:"Representing Thailand at Chibagin Arena in Chiba, Japan, I won Hit the Box (Senior) out of 30 teams, took 2nd runner-up in iBEAM Battle out of 42 teams, 3rd runner-up in iBEAM Robot out of 31 teams, and 4th runner-up in Line Formula (Senior) out of 20 teams."},
    story:[
-     ["what",{th:"การแข่งขันหุ่นยนต์ระดับนานาชาติ World Robot Games (WRG) Japan 2026 ณ Chibagin Arena เมืองชิบะ ประเทศญี่ปุ่น ลงแข่ง 3 รายการในฐานะตัวแทนประเทศไทย ได้แก่ Hit the Box (Senior), iBEAM Battle และ iBEAM Robot",en:"International robotics competition World Robot Games (WRG) Japan 2026 at Chibagin Arena, Chiba, Japan — three events as part of Team Thailand: Hit the Box (Senior), iBEAM Battle and iBEAM Robot"}],
+     ["what",{th:"การแข่งขันหุ่นยนต์ระดับนานาชาติ World Robot Games (WRG) Japan 2026 ณ Chibagin Arena เมืองชิบะ ประเทศญี่ปุ่น ลงแข่ง 4 รายการในฐานะตัวแทนประเทศไทย ได้แก่ Hit the Box (Senior), Line Formula (Senior), iBEAM Battle และ iBEAM Robot",en:"International robotics competition World Robot Games (WRG) Japan 2026 at Chibagin Arena, Chiba, Japan — four events as part of Team Thailand: Hit the Box (Senior), Line Formula (Senior), iBEAM Battle and iBEAM Robot"}],
      ["role",{th:"ลงแข่งคนเดียว หุ่น Hit the Box ผมออกแบบ สร้าง และเขียนโปรแกรมเองทั้งหมด ตั้งแต่จัดวางอุปกรณ์โดยคำนึงถึงจุดศูนย์ถ่วงให้หุ่นมั่นคง ไปจนถึงกลไกแขนตี 360 องศาที่ตีกล่องได้หลายทิศทางโดยไม่ต้องหมุนตัว",en:"Competed solo. I designed, built and programmed the Hit the Box robot myself — from a component layout balanced around the centre of gravity to a 360° hitting arm that strikes the box from several directions without turning the robot"}],
-     ["result",{th:"🏆 ชนะเลิศ Hit the Box (Senior) จาก 30 ทีม · 🥉 รองชนะเลิศอันดับ 2 iBEAM Battle จาก 42 ทีม · 🏅 รองชนะเลิศอันดับ 3 iBEAM Robot จาก 31 ทีม",en:"🏆 Champion, Hit the Box (Senior) — 30 teams · 🥉 2nd runner-up, iBEAM Battle — 42 teams · 🏅 3rd runner-up, iBEAM Robot — 31 teams"}],
+     ["result",{th:"🏆 ชนะเลิศ Hit the Box (Senior) จาก 30 ทีม · 🥉 รองชนะเลิศอันดับ 2 iBEAM Battle จาก 42 ทีม · 🏅 รองชนะเลิศอันดับ 3 iBEAM Robot จาก 31 ทีม · 🏅 รองชนะเลิศอันดับ 4 Line Formula (Senior) จาก 20 ทีม",en:"🏆 Champion, Hit the Box (Senior) — 30 teams · 🥉 2nd runner-up, iBEAM Battle — 42 teams · 🏅 3rd runner-up, iBEAM Robot — 31 teams · 🏅 4th runner-up, Line Formula (Senior) — 20 teams"}],
      ["learned",{th:"ทุกครั้งที่หุ่นทำงานผิดพลาด ผมต้องวิเคราะห์หาสาเหตุ แก้ไข และทดสอบซ้ำให้ทันภายในเวลาของการแข่งขันจริง และได้เห็นมาตรฐานของเวทีระดับโลก รางวัลครั้งนี้จึงไม่ใช่แค่เกียรติยศ แต่เป็นแรงผลักดันให้พัฒนาตัวเองต่อไป",en:"Whenever the robot failed, I had to find the cause, fix it and re-test within the real competition schedule — and I saw what world-level standards look like. This award isn't just an honour; it's motivation to keep improving"}]
    ],
    video:{src:"videos/WRG-Japan-2026-Student-Introduction-small.mp4",poster:P+"wrg-jp-video-poster.jpg",len:"3:19",
           label:{th:"ดูวิดีโอสรุปการแข่งขันที่ญี่ปุ่น",en:"Watch the WRG Japan recap video"}},
-   results:[P+"wrg-jp-result-hitthebox.jpg",P+"wrg-jp-result-beambattle.jpg",P+"wrg-jp-result-ibeam-senior.jpg"],
+   results:[P+"wrg-jp-result-hitthebox.jpg",P+"wrg-jp-result-beambattle.jpg",P+"wrg-jp-result-ibeam-senior.jpg",P+"wrg-jp-result-line-formula.jpg"],
    pics:[P+"wrg-jp-1.jpg",P+"wrg-jp-4.jpg",P+"wrg-jp-2.jpg",P+"wrg-jp-3.jpg"], picPos:["50% 22%","50% 12%","50% 40%","50% 50%"]},
-  {date:{th:"7–9 ส.ค. 2569",en:"Aug 7–9, 2026"}, medal:"gold",
+  {posted:"2026-09-12T13:24", date:{th:"7–9 ส.ค. 2569",en:"Aug 7–9, 2026"}, medal:"gold",
    title:{th:"ชนะเลิศ WRG Thailand Championship 2026 — Hit the Box (Senior)",en:"Champion — WRG Thailand Championship 2026, Hit the Box (Senior)"},
-   text:{th:"ออกแบบและสร้างหุ่นเองทั้งหมด ตั้งแต่ตัวหุ่น ฮาร์ดแวร์ จนถึงโปรแกรมควบคุม ทดสอบและแก้ไขหลายรอบจนหุ่นทำภารกิจได้ทั้งเร็วและแม่น ได้สิทธิ์เป็นตัวแทนประเทศไทยไปแข่ง WRG รอบนานาชาติที่เมืองชิบะ ประเทศญี่ปุ่น 15–20 พ.ย. 2569 และผมได้ยืนยันสิทธิไปแข่งเป็นที่เรียบร้อย",
-         en:"I designed and built the whole robot — frame, hardware and control code — testing and fixing it until it ran fast and accurately. The win qualified me for Team Thailand at the WRG international round in Chiba, Japan, Nov 15–20, 2026 and I have already confirmed my participation in the competition."},     
+   text:{th:"ออกแบบและสร้างหุ่นเองทั้งหมด ตั้งแต่ตัวหุ่น ฮาร์ดแวร์ จนถึงโปรแกรมควบคุม ทดสอบและแก้ไขหลายรอบจนหุ่นทำภารกิจได้ทั้งเร็วและแม่น ได้สิทธิ์เป็นตัวแทนประเทศไทยไปแข่ง WRG รอบนานาชาติที่เมืองชิบะ ประเทศญี่ปุ่น 16–19 พ.ย. 2569 และผมได้ยืนยันสิทธิไปแข่งเป็นที่เรียบร้อย",
+         en:"I designed and built the whole robot — frame, hardware and control code — testing and fixing it until it ran fast and accurately. The win qualified me for Team Thailand at the WRG international round in Chiba, Japan, Nov 16–19, 2026 and I have already confirmed my participation in the competition."},     
    story:[
      ["what",{th:"แข่งหุ่นยนต์ Hit the Box รุ่น Senior ระดับประเทศ",en:"National robot competition — Hit the Box (Senior)"}],
      ["role",{th:"ออกแบบและสร้างหุ่นเองทั้งหมด ตั้งแต่ตัวหุ่น ฮาร์ดแวร์ จนถึงโปรแกรมควบคุม",en:"Designed and built the entire robot myself — frame, hardware and control software"}],
      ["how",{th:"ผมได้ศึกษาการใช้งานไลบรารีของบอร์ด และพัฒนาโปรแกรมสำหรับอ่านค่าจากเซนเซอร์ต่าง ๆ จากนั้นนำโค้ดที่พัฒนาขึ้นมาจัดเป็นฟังก์ชัน เพื่อให้สามารถเรียกใช้งานและนำไปต่อยอดในโปรเจกต์อื่น ๆ ได้ง่ายขึ้น",en:"I studied the libraries used with the board and developed programs to read data from various sensors. I then organized the code into reusable functions, making it easier to call, use, and apply to other projects."}],
-     ["result",{th:"🏆 ชนะเลิศ — ได้สิทธิ์และยืนยันเป็นตัวแทนประเทศไทย แข่ง WRG รอบนานาชาติ ที่เมืองชิบะ ประเทศญี่ปุ่น 15–20 พ.ย. 2569",en:"🏆 Champion — qualified for and confirmed on Team Thailand for the WRG international round in Chiba, Japan (Nov 15–20, 2026)"}],
+     ["result",{th:"🏆 ชนะเลิศ — ได้สิทธิ์และยืนยันเป็นตัวแทนประเทศไทย แข่ง WRG รอบนานาชาติ ที่เมืองชิบะ ประเทศญี่ปุ่น 16–19 พ.ย. 2569",en:"🏆 Champion — qualified for and confirmed on Team Thailand for the WRG international round in Chiba, Japan (Nov 16–19, 2026)"}],
      ["learned",{th:"เข้าใจการจูนค่า PID ให้หุ่นวิ่งตามเส้นได้นิ่งแม้ใช้ความเร็วสูง และได้รู้ว่าค่าที่ใช้ได้ดีตอนซ้อม มักต้องปรับใหม่เมื่อเจอสนามและแสงไฟจริง การทดสอบในสภาพแวดล้อมจริงจึงสำคัญมาก",en:"How to tune PID so the robot stays stable on the line even at high speed — and that settings that work in practice almost always need re-tuning under the real field and lighting, so testing in real conditions matters"}]
    ],
    pics:[P+"wrg-stage.jpg",P+"wrg-team.jpg",P+"wrg-field.jpg",C+"champ-01-wrg-hitthebox-2026.jpg"]},
-  {date:{th:"13 ก.ค. 2569",en:"Jul 13, 2026"}, medal:"gold",
+  {posted:"2026-11-01T20:13", date:{th:"13 ก.ค. 2569",en:"Jul 13, 2026"}, medal:"gold",
    title:{th:"รองชนะเลิศอันดับ 2 และเหรียญทอง — CPU ASEAN Grand Prix 2026 ชิงถ้วยพระราชทาน",en:"2nd Runner-up & Gold Medal — CPU ASEAN Grand Prix 2026 (Royal Cup)"},
    text:{th:"การแข่งขันหุ่นยนต์และกีฬาอีสปอร์ตระดับอาเซียน ชิงถ้วยพระราชทาน ครั้งที่ 4 ณ มหาวิทยาลัยเจ้าพระยา จ.นครสวรรค์ ได้รับรางวัลรองชนะเลิศอันดับ 2 หุ่นยนต์อัตโนมัติ Robot Athletics และได้คะแนนระดับเหรียญทอง หุ่นยนต์อัตโนมัติ Line Tracer Robot ระดับไม่เกินมัธยมศึกษาตอนปลาย / ปวช.",
          en:"4th CPU ASEAN Grand Prix Youth Robotics & Esports Competition 2026 — The Princess Maha Chakri Sirindhorn's Cup and The Princess Ubol Ratana's Cup, at Chaopraya University, Nakhon Sawan. Won 2nd runner-up in the autonomous Robot Athletics event and a gold-medal score in the autonomous Line Tracer Robot event (upper secondary / vocational level)."},
@@ -1985,7 +2009,7 @@ const ROBOTS = [
      ["result",{th:"🥉 รองชนะเลิศอันดับ 2 — Robot Athletics · 🥇 เหรียญทอง — Line Tracer Robot",en:"🥉 2nd runner-up — Robot Athletics · 🥇 Gold medal — Line Tracer Robot"}]
    ],
    pics:[P+"27.jpg",P+"26.jpg",C+"award-15-cpu-athletics-2nd-runnerup-2026.jpg",C+"award-16-cpu-line-tracer-gold-2026.jpg"]},
-  {date:{th:"พ.ค. 2569",en:"May 2026"}, medal:"gold",
+  {posted:"2026-09-12T13:24", date:{th:"พ.ค. 2569",en:"May 2026"}, medal:"gold",
    title:{th:"ชนะเลิศระดับประเทศ ถ้วยรางวัลพระราชทาน — TO BE NUMBER ONE Robot Championship",en:"National Champion with Royal Trophy — TO BE NUMBER ONE Robot Championship"},
    text:{th:"รายการ Quick Box Drop Challenge ม.ปลาย ได้รับถ้วยรางวัลพระราชทาน ทูลกระหม่อมหญิงอุบลรัตนราชกัญญา สิริวัฒนาพรรณวดี คืนก่อนแข่งผมแก้โครงหุ่นใหม่และต้องพิมพ์ 3D ใหม่หลายรอบ ไปแข่งทั้งที่ยังไม่ได้นอน แต่ก็ได้ชนะเลิศ พร้อมเหรียญทองรองชนะเลิศอันดับ 3 รายการ MINI Robotic Athletics",
          en:"Quick Box Drop Challenge, upper secondary — royal trophy of HRH Princess Ubolratana Rajakanya. The night before, I redesigned the frame and reprinted 3D parts several times, went in without sleep, and still won. Also took gold, 3rd runner-up, in MINI Robotic Athletics."},
@@ -1996,7 +2020,7 @@ const ROBOTS = [
      ["learned",{th:"การตัดสินใจให้เร็วเมื่อแผนไม่เป็นไปตามคาด และได้เห็นว่าการวางแผนเวลาพิมพ์ 3D ให้เผื่อไว้ กับการเตรียมชิ้นส่วนสำรอง สำคัญไม่น้อยกว่าตัวหุ่นเอง",en:"Making fast decisions when the plan falls apart — and that planning 3D-printing time with a buffer and keeping spare parts ready matters as much as the robot itself"}]
    ],
    pics:[P+"tbn1-trophy.jpg",P+"tbn1-stage-1.jpg",P+"tbn1-stage-2.jpg",C+"champ-02-tbn1-quickboxdrop-royal-2026.jpg"]},
-  {date:{th:"ม.ค. 2569",en:"Jan 2026"}, medal:"gold",
+  {posted:"2026-09-12T13:24", date:{th:"ม.ค. 2569",en:"Jan 2026"}, medal:"gold",
    title:{th:"ชนะเลิศ 2 รายการ — ศิลปหัตถกรรมนักเรียน ระดับเขตพื้นที่ ครั้งที่ 73",en:"Two regional titles — 73rd Student Arts & Crafts Festival"},
    text:{th:"เหรียญทอง ชนะเลิศ การแข่งขันหุ่นยนต์ระดับกลาง และเหรียญทอง ชนะเลิศ การเขียนโปรแกรมด้วยภาษาคอมพิวเตอร์ ระดับ ม.4–ม.6 สพม.อุทัยธานี ชัยนาท หุ่นยนต์ — ผมได้ทักษะการคิด วางแผน และลงมือทำภารกิจผ่านการควบคุมหุ่นยนต์ เขียนโปรแกรม — ได้การวิเคราะห์โจทย์ คิดวิธีแก้ และสร้างโปรแกรมหาคำตอบ ",
          en:"Gold Medal – First Place, Intermediate Robot Competition Gold Medal – First Place, Computer Programming Competition (Grades 10–12), Uthai Thani–Chai Nat Secondary Educational Service Area Robotics — I developed skills in thinking, planning, and carrying out tasks through robot control. Programming — I developed skills in analyzing problems, finding solutions, and creating programs to solve them."},
@@ -2006,7 +2030,7 @@ const ROBOTS = [
      ["learned",{th:"หุ่นยนต์ — การคิด วางแผน และลงมือทำภารกิจผ่านการควบคุมหุ่นยนต์ · เขียนโปรแกรม — การวิเคราะห์โจทย์ คิดวิธีแก้ และสร้างโปรแกรมหาคำตอบ",en:"Robotics — thinking, planning and carrying out missions through robot control · Programming — analysing problems, designing solutions and writing programs to solve them"}]
    ],
    pics:[C+"champ-04-sesa-robot-2026.jpg",C+"champ-05-sesa-programming-2026.jpg"]},
-  {date:{th:"ส.ค.–ต.ค. 2568",en:"Aug–Oct 2025"}, medal:"gold",
+  {posted:"2026-09-12T13:24", date:{th:"ส.ค.–ต.ค. 2568",en:"Aug–Oct 2025"}, medal:"gold",
    title:{th:"เหรียญทอง 5 รายการ — Robot Realm Robotic Olympiad 2025",en:"Five gold medals — Robot Realm Robotic Olympiad 2025"},
    text:{th:"Wall Tracking Rescue (เหรียญทอง), Robot Athletic (เหรียญทอง), Robot Athletic (รองอันดับ 4), Rescue Survival Bag (รองอันดับ 4) และหุ่นยนต์ขาเตะจุดโทษ (รองอันดับ 4) ได้ลองใช้ไจโรสโคปกับอัลตร้าโซนิค และการเลี้ยวด้วยไจโรที่แม่นกว่าการกะเวลา",
          en:"Wall Tracking Rescue (gold), Robot Athletic (gold), Robot Athletic (4th runner-up), Rescue Survival Bag (4th runner-up) and a legged penalty-kick robot (4th runner-up). I learned to use gyroscope and ultrasonic sensors and gyro-based turning."},
@@ -2016,7 +2040,7 @@ const ROBOTS = [
      ["learned",{th:"การใช้ไจโรสโคปและเซนเซอร์อัลตราโซนิก รวมถึงการเลี้ยวด้วยไจโรซึ่งแม่นยำกว่าการกะเวลา และเพราะจุดภารกิจถูกสุ่มทุกรอบ จึงได้ฝึกเขียนโปรแกรมให้หุ่นตัดสินใจจากค่าเซนเซอร์ แทนการกำหนดเส้นทางตายตัว",en:"Using gyroscope and ultrasonic sensors, and gyro-based turning, which is far more accurate than timed turns. Because mission points were randomised every round, I learned to program the robot to decide from sensor readings instead of following a fixed route"}]
    ],
    pics:[C+"award-04-robotrealm-wall-rescue-2025.jpg",C+"award-02-robotrealm-athletic-gold-2025.jpg",C+"award-05-robotrealm-survival-bag-2025.jpg",C+"award-06-robotrealm-penalty-kick-2025.jpg"]},
-  {date:{th:"2568–2569",en:"2025–2026"}, medal:"cyan",
+  {posted:"2026-09-12T13:24", date:{th:"2568–2569",en:"2025–2026"}, medal:"cyan",
    title:{th:"เวทีนานาชาติ — FIRST Tech Challenge และ Global Robotics Competition",en:"International stage — FIRST Tech Challenge & Global Robotics Competition"},
    text:{th:"สมาชิกทีม FTC #32899 TW1 ฤดูกาล 2025–2026 (ทีมได้ Best Booth Presentation Award ที่ Thailand Championship) และเข้าร่วม GRC 2025 ที่ Robot Realm Arena ได้เรียนรู้การทำหุ่นอย่างเป็นระบบ ตั้งแต่วางแผน ออกแบบ ทดลอง จนปรับปรุง",
          en:"Member of FTC team #32899 TW1, 2025–2026 season (team won the Best Booth Presentation Award at the Thailand Championship), and competed at GRC 2025, Robot Realm Arena — a full cycle of planning, designing, testing and improving."},
@@ -2026,7 +2050,7 @@ const ROBOTS = [
      ["learned",{th:"กระบวนการพัฒนาหุ่นยนต์อย่างเป็นระบบ ตั้งแต่วางแผน ออกแบบ ทดลอง จนถึงปรับปรุง ได้ทำงานกับเพื่อนร่วมทีมที่ถนัดต่างกัน แบ่งหน้าที่กันชัดเจน และได้ฝึกอธิบายแนวคิดของผลงานให้กรรมการเข้าใจ",en:"A systematic engineering cycle — planning, designing, testing and improving. I worked with teammates who had different strengths, split responsibilities clearly, and practised explaining our design decisions to the judges"}]
    ],
    pics:[P+"ftc-team.jpg",C+"award-14-ftc-best-booth-2025.jpg",P+"grc-team.jpg",C+"join-02-grc-2025.jpg"]},
-  {date:{th:"2567–2568",en:"2024–2025"}, medal:"gold",
+  {posted:"2026-09-12T13:24", date:{th:"2567–2568",en:"2024–2025"}, medal:"gold",
    title:{th:"TO BE NUMBER ONE, Robotic Thai Youth League และรายการอื่น ๆ",en:"TO BE NUMBER ONE, Robotic Thai Youth League and more"},
    text:{th:"ชนะเลิศ Robotic Thai Youth League Division 3 (ม.4–6), เหรียญทอง Network School Robot, เหรียญทอง Rescue Survival Bag, รางวัลยอดเยี่ยม Mitr Phol Grand Robotics, เหรียญเงิน Wall Line Track และเหรียญทองแดง LINE Fast (CPU ASEAN Grand Prix)",
          en:"Champion, Robotic Thai Youth League Division 3; gold in Network School Robot and Rescue Survival Bag; Excellent Award at Mitr Phol Grand Robotics; silver in Wall Line Track and bronze in LINE Fast at the CPU ASEAN Grand Prix."},
@@ -2038,7 +2062,7 @@ const ROBOTS = [
 ];
 
 const PROJECTS = [
-  {layout:"smart", img:P+"sc-fall-detect.jpg", title:"Smart Classroom AI",
+  {posted:"2026-09-12T13:24", layout:"smart", img:P+"sc-fall-detect.jpg", title:"Smart Classroom AI",
    badge:{th:"ผ่านเข้ารอบ National Coding & AI Competition (depa) ภาคเหนือตอนล่าง",en:"National Coding & AI Competition (depa), lower-north round"},
    text:{th:"กล้อง AI ในห้องเรียน ตรวจจับเหตุฉุกเฉินแล้วแจ้งเตือนครูทันที",en:"An AI camera for classrooms that detects emergencies and alerts teachers instantly."},
    list:{th:["ตรวจจับคนล้มด้วย YOLO11s-pose","ตรวจจับควัน ไฟ และผู้ต้องสงสัย (ถ่ายรูปและเทรนโมเดลเอง)","เซนเซอร์ MQ-2 และ PIR บน ESP32","เว็บแดชบอร์ด Flask อัปเดตเรียลไทม์ผ่าน MQTT over WebSocket"],
@@ -2050,7 +2074,7 @@ const PROJECTS = [
      ["result",{th:"ระบบแจ้งเตือนและสั่งไซเรนได้อัตโนมัติ ลดดีเลย์ของภาพจากราว 2 วินาทีเหลือต่ำกว่า 1 วินาที โดยเปลี่ยนจากการส่งวิดีโอซ้ำเป็นส่งแค่พิกัดกรอบ และรองรับการเพิ่มห้องใหม่ได้จากไฟล์ตั้งค่าไฟล์เดียว",en:"Alerts and the siren fire automatically. Video delay dropped from about 2 s to under 1 s by sending only bounding-box coordinates instead of re-streaming video, and a new classroom can be added from a single config file."}],
      ["learned",{th:"โมเดล AI อย่างเดียวยังไม่พอ ต้องมีเงื่อนไขและเซนเซอร์อื่นช่วยยืนยันเพื่อลดการแจ้งเตือนผิด และได้ฝึกแก้ปัญหาที่เกิดข้ามหลายส่วนของระบบ ทั้งเครือข่าย ฐานข้อมูล และเซิร์ฟเวอร์",en:"An AI model alone isn't enough — extra rules and sensors are needed to confirm events and cut false alarms. I also practised fixing problems that span the whole system: network, database and server."}]],
    tags:["Python","YOLO11","ESP32","MQTT","Flask","Raspberry Pi 5"], more:[P+"sc-team.jpg",P+"sc-poster.jpg",P+"sc-regional-list.jpg"]},
-  {featured:true, img:"", title:{th:"นวัตกรรม Electronic Control Box Perfect System",en:"Electronic Control Box Perfect System"},
+  {posted:"2026-09-13T09:08", featured:true, img:"", title:{th:"นวัตกรรม Electronic Control Box Perfect System",en:"Electronic Control Box Perfect System"},
    badge:{th:"โครงงานวิทยาศาสตร์ ประเภทสิ่งประดิษฐ์ ชิงถ้วยพระราชทานฯ ครั้งที่ 3",en:"Science Invention Project — Royal Trophy Competition, 3rd edition"},
    text:{th:"กล่องควบคุมเครื่องใช้ไฟฟ้าอัจฉริยะ ต่อยอดจากต้นแบบเดิมให้สั่งเปิด–ปิดอุปกรณ์ไฟฟ้าได้หลายทางในกล่องเดียว พร้อมแจ้งสถานะการทำงานแบบเรียลไทม์ผ่านมือถือ",
          en:"A smart electrical control box built on an earlier prototype, letting you switch appliances on/off multiple ways from one box, with real-time status sent to your phone."},
@@ -2069,11 +2093,11 @@ const PROJECTS = [
    video:{src:"videos/electronic-control-box-demo.mp4", poster:P+"ecb-poster.jpg"},
    pdf:"docs/electronic-control-box-report.pdf",
    more:[C+"join-06-project-control-box-2024.jpg"]},
-  {img:C+"join-07-project-eco-bot-2024.jpg", title:{th:"Eco Student Bot",en:"Eco Student Bot"},
+  {posted:"2026-09-13T09:08", img:C+"join-07-project-eco-bot-2024.jpg", title:{th:"Eco Student Bot",en:"Eco Student Bot"},
    text:{th:"โครงงานหุ่นยนต์เก็บขยะเพื่อโรงเรียน พัฒนาร่วมกับทีมและนำเสนอในการประกวดโครงงานที่มหาวิทยาลัยนเรศวร พ.ศ. 2567 โดยนำความรู้ด้าน Arduino และอิเล็กทรอนิกส์มาใช้กับงานหุ่นยนต์เพื่อจัดการขยะในโรงเรียน",
          en:"A team project developing a trash-collecting robot for schools, presented at a project competition at Naresuan University in 2024. The project applies Arduino and electronics to a robot for school waste collection."},
    tags:["Arduino","Electronics","Team project"]},
-  {img:C+"award-12-nsru-invention-silver-2024.jpg", title:{th:"โครงงานสิ่งประดิษฐ์ — ม.ราชภัฏนครสวรรค์",en:"Science Invention Project — Nakhon Sawan Rajabhat University"},
+  {posted:"2026-09-13T09:59", img:C+"award-12-nsru-invention-silver-2024.jpg", title:{th:"โครงงานสิ่งประดิษฐ์ — ม.ราชภัฏนครสวรรค์",en:"Science Invention Project — Nakhon Sawan Rajabhat University"},
    badge:{th:"เหรียญเงิน ม.ราชภัฏนครสวรรค์",en:"Silver medal, Nakhon Sawan Rajabhat University"},
    text:{th:"ผลงานประเภทโครงงานสิ่งประดิษฐ์ ได้รับรางวัลเหรียญเงินจากมหาวิทยาลัยราชภัฏนครสวรรค์ พ.ศ. 2567 โดยมีเกียรติบัตรรางวัลประกอบผลงานนี้",
          en:"A science invention project awarded a silver medal at Nakhon Sawan Rajabhat University in 2024. The award certificate is shown with this project."},
@@ -2081,18 +2105,18 @@ const PROJECTS = [
 ];
 
 const DESIGNS = [
-  {art:"robot_lift_the_cube_assembled",title:{th:"โมเดลจำลองหุ่นยนต์ Lift the Cube รายการ WRG Japan",en:"Lift the Cube Robot — Full Assembly Model (WRG Japan)"},text:{th:"ผมได้ออกแบบเองทั้งหมด ตั้งแต่การจัดวางอุปกรณ์ การคำนวณพื้นที่ให้ไม่เกินเกณฑ์การแข่ง จนไปถึงการคิดและออกแบบกลไกการขนย้ายลูกบาศก์",en:"I designed the whole robot myself — from laying out every component and calculating the footprint to stay within the competition's size limits, to conceiving and designing the cube-transport mechanism."},src:"",stl:"models/robot_lift_the_cube_assembled.stl",up:"z"},
-  {art:"robot_hit_the_box_assembled",title:{th:"โมเดลจำลองหุ่นยนต์ Hit the Box รายการ WRG Japan",en:"Hit the Box Robot — Full Assembly Model (WRG Japan)"},text:{th:"ผมจัดวางอุปกรณ์โดยคำนึงถึงจุดศูนย์ถ่วงและการเดินสายไฟ ให้หุ่นยนต์มั่นคงและซ่อมบำรุงง่าย พร้อมออกแบบกลไกแขนตี 360 องศาควบคุมด้วยเซอร์โวมอเตอร์ ที่ตีกล่องได้หลายทิศทางโดยไม่ต้องหมุนตัว",en:"I laid out every component around the centre of gravity and clean wiring for a stable, easy-to-service robot, and designed a servo-driven 360° hitting arm that strikes the box from several directions without turning the robot."},src:"",stl:"models/robot_hit_the_box_assembled.stl",up:"z"},
-  {art:"line tracing",title:{th:"โครงหุ่นยนต์ Line Tracing",en:"Line Tracing Robot Frame"},text:{th:"โครงหลักสำหรับยึดบอร์ดควบคุม มอเตอร์ และเซนเซอร์",en:"The main frame that holds the control board, motors and sensors."},src:"",stl:"models/line-formula-sumo-chassis.stl"},
-  {art:"โครงหุ่นlife the cube",title:{th:"โครงหุ่นยนต์ Lift the Cube",en:"Lift the Cube Robot Chassis"},text:{th:"โครงสร้างหลักของหุ่นยนต์ Lift the Cube ออกแบบให้มีความแข็งแรงและกะทัดรัด เพื่อรองรับบอร์ดควบคุม มอเตอร์ เซอร์โวมอเตอร์ และกลไกยกและคีบลูกบาศก์ ช่วยให้หุ่นยนต์มีความมั่นคงและสามารถเคลื่อนที่พร้อมทำภารกิจได้อย่างแม่นยำ",en:"The main chassis of the Lift the Cube robot, designed to be strong and compact. It carries the control board, drive motors, servos and the cube lifting and gripping mechanism, giving the robot a stable base for precise movement during the mission."},src:"",stl:"models/โครงหุ่นlife the cube.stl"},
-  {art:"1_rack_m2_180mm",title:{th:"รางสไลด์แขนคีบ หุ่นยนต์ Lift the Cube (สำหรับแข่ง WRG นานาชาติ เมืองชิบะ ญี่ปุ่น)",en:"Gripper Slide Rail — Lift the Cube Robot (for WRG International, Chiba, Japan)"},text:{th:"รางสไลด์สำหรับรองรับเฟือง ทำให้เฟืองสามารถไต่รางขึ้น–ลงได้",en:"A rack-and-slide rail that guides the gear, letting it climb smoothly up and down."},src:"",stl:"models/1_rack_m2_180mm.stl"},
-  {art:"2_gear_OD20_bore6.5",title:{th:"เฟืองเซอร์โว หุ่นยนต์ Lift the Cube",en:"Servo Gear — Lift the Cube Robot"},text:{th:"เฟืองที่ไต่ไปตามรางเฟือง เพื่อยกแขนขึ้น–ลงสำหรับคีบเป้าหมาย (target)",en:"A servo-driven gear that climbs the rack to raise and lower the gripper for picking up the target."},src:"",stl:"models/2_gear_OD20_bore6.5.stl"},
-  {art:"ตัวสไลด์servoเล็ก",title:{th:"ที่ยึดเซอร์โว หุ่นยนต์ Lift the Cube",en:"Servo Mount — Lift the Cube Robot"},text:{th:"ฐานยึดเซอร์โวมอเตอร์ที่ออกแบบมาเป็นพิเศษ ซึ่งช่วยยึดเซอร์โวมอเตอร์ได้อย่างแน่นหนา และให้การรองรับที่มั่นคงสำหรับกลไกการยก",en:"A custom-designed servo mount that securely holds the servo motor in place and provides stable support for the lifting mechanism."},src:"",stl:"models/ตัวสไลด์servoเล็ก.stl"},
-  {art:"โครงหุ่น hit the box",title:{th:"โครงหุ่นยนต์ Hit the Box",en:"Hit the Box Robot Frame"},text:{th:"โครงสำหรับยึดมอเตอร์ บอร์ด IPST-WiFi และเซอร์โวมอเตอร์",en:"A custom frame that securely holds the motors, the IPST-WiFi controller board and the servo motors."},src:"",stl:"models/โครงหุ่นยนต์Hti_the_box.stl"},
-  {art:"ล้อหุ่นยนต์Hit_the_box",title:{th:"ล้อหุ่นยนต์ Hit the Box",en:"Wheels for the Hit the Box Robot"},text:{th:"ล้อที่ออกแบบมาเป็นพิเศษสำหรับหุ่นยนต์ Hit the Box ซึ่งปรับแต่งมาเพื่อการเคลื่อนที่อย่างรวดเร็วและแม่นยำ",en:"Custom-designed wheels for the Hit the Box robot, optimized for fast and precise movement."},src:"",stl:"models/ล้อหุ่นยนต์Hit_the_box.stl"},
-  {art:"ที่ตีHit_the_box",title:{th:"แขนตี หุ่นยนต์ Hit the Box",en:"Hitting Arm for the Hit the Box Robot"},text:{th:"ออกแบบแขนตีสำหรับผลักและตีลูกบาศก์ให้เคลื่อนที่ไปยังตำแหน่งเป้าหมาย โดยใช้เซอร์โวมอเตอร์ในการควบคุมการเคลื่อนที่ของแขน เพื่อให้สามารถตีได้รวดเร็วและแม่นยำ",en:"A custom-designed hitting arm used to strike and push the cube toward the target. The arm is driven by a servo motor for fast and precise movement."},src:"",stl:"models/ที่ตีHit_the_box.stl"},
-  {art:"โครงหุ่นดรอปbox",title:{th:"โครงหุ่นยนต์ Quick Box Drop",en:"Quick Box Drop Robot Chassis"},text:{th:"โครงสร้างหลักของหุ่นยนต์ Quick Box Drop ออกแบบให้มีความแข็งแรงและน้ำหนักเหมาะสมสำหรับการแข่งขัน โดยรองรับบอร์ดควบคุม มอเตอร์ เซนเซอร์ และกลไกสำหรับปล่อยกล่อง ช่วยให้หุ่นยนต์เคลื่อนที่ได้อย่างมั่นคงและสามารถทำภารกิจได้อย่างรวดเร็วและแม่นยำ",en:"The main chassis of the Quick Box Drop robot is designed to be strong and lightweight for competition. It supports the control board, motors, sensors, and box-dropping mechanism, providing a stable structure for fast and precise movement during the challenge."},src:"",stl:"models/โครงหุ่นดรอปbox.stl"},
-  {art:"แท่นวางpop32",title:{th:"แท่นวางบอร์ด POP32 ของ INEX ใช้กับหุ่นยนต์ Quick Box Drop",en:"POP32 Controller Board Mount"},text:{th:"แท่นวางที่ออกแบบมาเพื่อยึดและรองรับบอร์ดควบคุม POP32 ของ INEX ให้ติดตั้งอยู่กับโครงหุ่นยนต์อย่างมั่นคง ช่วยป้องกันการเคลื่อนตัวของบอร์ดระหว่างการทำงาน และจัดวางอุปกรณ์ภายในหุ่นยนต์ให้เป็นระเบียบ",en:"A custom-designed mounting plate for securely holding the INEX POP32 controller board in place. It provides stable support for the board and helps keep the robot's electronic components organized."},src:"",stl:"models/แท่นวางpop32.stl"},
+  {posted:"2026-10-20T00:46", art:"robot_lift_the_cube_assembled",title:{th:"โมเดลจำลองหุ่นยนต์ Lift the Cube รายการ WRG Japan",en:"Lift the Cube Robot — Full Assembly Model (WRG Japan)"},text:{th:"ผมได้ออกแบบเองทั้งหมด ตั้งแต่การจัดวางอุปกรณ์ การคำนวณพื้นที่ให้ไม่เกินเกณฑ์การแข่ง จนไปถึงการคิดและออกแบบกลไกการขนย้ายลูกบาศก์",en:"I designed the whole robot myself — from laying out every component and calculating the footprint to stay within the competition's size limits, to conceiving and designing the cube-transport mechanism."},src:"",stl:"models/robot_lift_the_cube_assembled.stl",up:"z"},
+  {posted:"2026-10-21T14:12", art:"robot_hit_the_box_assembled",title:{th:"โมเดลจำลองหุ่นยนต์ Hit the Box รายการ WRG Japan",en:"Hit the Box Robot — Full Assembly Model (WRG Japan)"},text:{th:"ผมจัดวางอุปกรณ์โดยคำนึงถึงจุดศูนย์ถ่วงและการเดินสายไฟ ให้หุ่นยนต์มั่นคงและซ่อมบำรุงง่าย พร้อมออกแบบกลไกแขนตี 360 องศาควบคุมด้วยเซอร์โวมอเตอร์ ที่ตีกล่องได้หลายทิศทางโดยไม่ต้องหมุนตัว",en:"I laid out every component around the centre of gravity and clean wiring for a stable, easy-to-service robot, and designed a servo-driven 360° hitting arm that strikes the box from several directions without turning the robot."},src:"",stl:"models/robot_hit_the_box_assembled.stl",up:"z"},
+  {posted:"2026-09-12T19:51", art:"line tracing",title:{th:"โครงหุ่นยนต์ Line Tracing",en:"Line Tracing Robot Frame"},text:{th:"โครงหลักสำหรับยึดบอร์ดควบคุม มอเตอร์ และเซนเซอร์",en:"The main frame that holds the control board, motors and sensors."},src:"",stl:"models/line-formula-sumo-chassis.stl"},
+  {posted:"2026-09-12T21:30", art:"โครงหุ่นlife the cube",title:{th:"โครงหุ่นยนต์ Lift the Cube",en:"Lift the Cube Robot Chassis"},text:{th:"โครงสร้างหลักของหุ่นยนต์ Lift the Cube ออกแบบให้มีความแข็งแรงและกะทัดรัด เพื่อรองรับบอร์ดควบคุม มอเตอร์ เซอร์โวมอเตอร์ และกลไกยกและคีบลูกบาศก์ ช่วยให้หุ่นยนต์มีความมั่นคงและสามารถเคลื่อนที่พร้อมทำภารกิจได้อย่างแม่นยำ",en:"The main chassis of the Lift the Cube robot, designed to be strong and compact. It carries the control board, drive motors, servos and the cube lifting and gripping mechanism, giving the robot a stable base for precise movement during the mission."},src:"",stl:"models/โครงหุ่นlife the cube.stl"},
+  {posted:"2026-09-12T20:09", art:"1_rack_m2_180mm",title:{th:"รางสไลด์แขนคีบ หุ่นยนต์ Lift the Cube (สำหรับแข่ง WRG นานาชาติ เมืองชิบะ ญี่ปุ่น)",en:"Gripper Slide Rail — Lift the Cube Robot (for WRG International, Chiba, Japan)"},text:{th:"รางสไลด์สำหรับรองรับเฟือง ทำให้เฟืองสามารถไต่รางขึ้น–ลงได้",en:"A rack-and-slide rail that guides the gear, letting it climb smoothly up and down."},src:"",stl:"models/1_rack_m2_180mm.stl"},
+  {posted:"2026-09-12T20:22", art:"2_gear_OD20_bore6.5",title:{th:"เฟืองเซอร์โว หุ่นยนต์ Lift the Cube",en:"Servo Gear — Lift the Cube Robot"},text:{th:"เฟืองที่ไต่ไปตามรางเฟือง เพื่อยกแขนขึ้น–ลงสำหรับคีบเป้าหมาย (target)",en:"A servo-driven gear that climbs the rack to raise and lower the gripper for picking up the target."},src:"",stl:"models/2_gear_OD20_bore6.5.stl"},
+  {posted:"2026-09-12T20:27", art:"ตัวสไลด์servoเล็ก",title:{th:"ที่ยึดเซอร์โว หุ่นยนต์ Lift the Cube",en:"Servo Mount — Lift the Cube Robot"},text:{th:"ฐานยึดเซอร์โวมอเตอร์ที่ออกแบบมาเป็นพิเศษ ซึ่งช่วยยึดเซอร์โวมอเตอร์ได้อย่างแน่นหนา และให้การรองรับที่มั่นคงสำหรับกลไกการยก",en:"A custom-designed servo mount that securely holds the servo motor in place and provides stable support for the lifting mechanism."},src:"",stl:"models/ตัวสไลด์servoเล็ก.stl"},
+  {posted:"2026-09-12T20:57", art:"โครงหุ่น hit the box",title:{th:"โครงหุ่นยนต์ Hit the Box",en:"Hit the Box Robot Frame"},text:{th:"โครงสำหรับยึดมอเตอร์ บอร์ด IPST-WiFi และเซอร์โวมอเตอร์",en:"A custom frame that securely holds the motors, the IPST-WiFi controller board and the servo motors."},src:"",stl:"models/โครงหุ่นยนต์Hti_the_box.stl"},
+  {posted:"2026-09-12T21:12", art:"ล้อหุ่นยนต์Hit_the_box",title:{th:"ล้อหุ่นยนต์ Hit the Box",en:"Wheels for the Hit the Box Robot"},text:{th:"ล้อที่ออกแบบมาเป็นพิเศษสำหรับหุ่นยนต์ Hit the Box ซึ่งปรับแต่งมาเพื่อการเคลื่อนที่อย่างรวดเร็วและแม่นยำ",en:"Custom-designed wheels for the Hit the Box robot, optimized for fast and precise movement."},src:"",stl:"models/ล้อหุ่นยนต์Hit_the_box.stl"},
+  {posted:"2026-09-12T21:12", art:"ที่ตีHit_the_box",title:{th:"แขนตี หุ่นยนต์ Hit the Box",en:"Hitting Arm for the Hit the Box Robot"},text:{th:"ออกแบบแขนตีสำหรับผลักและตีลูกบาศก์ให้เคลื่อนที่ไปยังตำแหน่งเป้าหมาย โดยใช้เซอร์โวมอเตอร์ในการควบคุมการเคลื่อนที่ของแขน เพื่อให้สามารถตีได้รวดเร็วและแม่นยำ",en:"A custom-designed hitting arm used to strike and push the cube toward the target. The arm is driven by a servo motor for fast and precise movement."},src:"",stl:"models/ที่ตีHit_the_box.stl"},
+  {posted:"2026-09-12T21:12", art:"โครงหุ่นดรอปbox",title:{th:"โครงหุ่นยนต์ Quick Box Drop",en:"Quick Box Drop Robot Chassis"},text:{th:"โครงสร้างหลักของหุ่นยนต์ Quick Box Drop ออกแบบให้มีความแข็งแรงและน้ำหนักเหมาะสมสำหรับการแข่งขัน โดยรองรับบอร์ดควบคุม มอเตอร์ เซนเซอร์ และกลไกสำหรับปล่อยกล่อง ช่วยให้หุ่นยนต์เคลื่อนที่ได้อย่างมั่นคงและสามารถทำภารกิจได้อย่างรวดเร็วและแม่นยำ",en:"The main chassis of the Quick Box Drop robot is designed to be strong and lightweight for competition. It supports the control board, motors, sensors, and box-dropping mechanism, providing a stable structure for fast and precise movement during the challenge."},src:"",stl:"models/โครงหุ่นดรอปbox.stl"},
+  {posted:"2026-09-12T21:12", art:"แท่นวางpop32",title:{th:"แท่นวางบอร์ด POP32 ของ INEX ใช้กับหุ่นยนต์ Quick Box Drop",en:"POP32 Controller Board Mount"},text:{th:"แท่นวางที่ออกแบบมาเพื่อยึดและรองรับบอร์ดควบคุม POP32 ของ INEX ให้ติดตั้งอยู่กับโครงหุ่นยนต์อย่างมั่นคง ช่วยป้องกันการเคลื่อนตัวของบอร์ดระหว่างการทำงาน และจัดวางอุปกรณ์ภายในหุ่นยนต์ให้เป็นระเบียบ",en:"A custom-designed mounting plate for securely holding the INEX POP32 controller board in place. It provides stable support for the board and helps keep the robot's electronic components organized."},src:"",stl:"models/แท่นวางpop32.stl"},
 ];
 
 /* type: champ | award | join | course */
@@ -2141,17 +2165,17 @@ const CERTS = [
 ].map(([type,file,th,en,year])=>({type,src:C+file+".jpg",title:{th,en},year}));
 
 const VIDEOS = [ /* ใส่ YouTube ID ใน yt เช่น "dQw4w9WgXcQ" */
-  {title:{th:"WRG Japan 2026 — แข่งหุ่นยนต์ระดับนานาชาติ ที่ญี่ปุ่น",en:"WRG Japan 2026 — international robot competition in Japan"},yt:"5nXI_DJKMcY"},
-  {title:{th:"WRG Hit the Box — รอบชนะเลิศ",en:"WRG Hit the Box — winning run"},yt:"B5hZ554a0ow"},
-  {title:{th:"เบื้องหลัง FIRST Tech Challenge",en:"FIRST Tech Challenge — behind the scenes"},yt:"qDTtCO7ksys"},
-  {title:{th:"ทดสอบหุ่นยนต์ Quick Box Drop",en:"Testing the Quick Box Drop robot"},yt:"731uQLWw-Lk"},
-  {title:{th:"ทดสอบหุ่นยนต์ Line Tracing",en:"Testing the line-tracing robot"},yt:"qLy-rsAHKyM"},
-  {title:{th:"ซ้อมหุ่นยนต์เตะจุดโทษ",en:"Practicing robot penalty kicks"},yt:"gkdPBJ_CJc8"},
-  {title:{th:"Smart Classroom AI — สาธิตระบบ",en:"Smart Classroom AI — system demo"},yt:"_oXBB4t7r8g"},
-  {title:{th:"ทดสอบหุ่นยนต์ระดับกลาง",en:"Testing the intermediate-level robot"},yt:"fdg91tcfCg4"},
-  {title:{th:"เบื้องหลังการทดสอบหุ่นยนต์ปล่อยลูกปิงปอง — Robo RAVE",en:"Testing the ping-pong ball launcher robot — Robo RAVE"},yt:"zgtfSZQO0oM"},
-  {title:{th:"ทดสอบหุ่นยนต์ Wall Tracking Rescue",en:"Testing the Wall Tracking Rescue robot"},yt:"2mvy15r3uUM"},
-  {title:{th:"ลงสนามจริง! Wall Tracking Rescue — ภารกิจสีเขียวแบบสุ่มตำแหน่ง",en:"Competition day — Wall Tracking Rescue, randomly placed green mission"},yt:"ozQ2_xWfmU4"},
+  {posted:"2026-11-29T21:09", title:{th:"WRG Japan 2026 — แข่งหุ่นยนต์ระดับนานาชาติ ที่ญี่ปุ่น",en:"WRG Japan 2026 — international robot competition in Japan"},yt:"5nXI_DJKMcY"},
+  {posted:"2026-09-12T13:24", title:{th:"WRG Hit the Box — รอบชนะเลิศ",en:"WRG Hit the Box — winning run"},yt:"B5hZ554a0ow"},
+  {posted:"2026-09-12T16:20", title:{th:"เบื้องหลัง FIRST Tech Challenge",en:"FIRST Tech Challenge — behind the scenes"},yt:"qDTtCO7ksys"},
+  {posted:"2026-09-12T18:16", title:{th:"ทดสอบหุ่นยนต์ Quick Box Drop",en:"Testing the Quick Box Drop robot"},yt:"731uQLWw-Lk"},
+  {posted:"2026-09-12T18:16", title:{th:"ทดสอบหุ่นยนต์ Line Tracing",en:"Testing the line-tracing robot"},yt:"qLy-rsAHKyM"},
+  {posted:"2026-09-12T18:16", title:{th:"ซ้อมหุ่นยนต์เตะจุดโทษ",en:"Practicing robot penalty kicks"},yt:"gkdPBJ_CJc8"},
+  {posted:"2026-09-12T18:16", title:{th:"Smart Classroom AI — สาธิตระบบ",en:"Smart Classroom AI — system demo"},yt:"_oXBB4t7r8g"},
+  {posted:"2026-09-12T18:16", title:{th:"ทดสอบหุ่นยนต์ระดับกลาง",en:"Testing the intermediate-level robot"},yt:"fdg91tcfCg4"},
+  {posted:"2026-09-12T18:16", title:{th:"เบื้องหลังการทดสอบหุ่นยนต์ปล่อยลูกปิงปอง — Robo RAVE",en:"Testing the ping-pong ball launcher robot — Robo RAVE"},yt:"zgtfSZQO0oM"},
+  {posted:"2026-09-12T18:16", title:{th:"ทดสอบหุ่นยนต์ Wall Tracking Rescue",en:"Testing the Wall Tracking Rescue robot"},yt:"2mvy15r3uUM"},
+  {posted:"2026-09-12T18:16", title:{th:"ลงสนามจริง! Wall Tracking Rescue — ภารกิจสีเขียวแบบสุ่มตำแหน่ง",en:"Competition day — Wall Tracking Rescue, randomly placed green mission"},yt:"ozQ2_xWfmU4"},
 ];
 
 const PHOTOS = [
@@ -2177,7 +2201,7 @@ const JOURNEY = [
   {date:{th:"ม.ค. 2569",en:"Jan 2026"}, kind:"gold", go:"robot-4", t:{th:"ชนะเลิศ 2 รายการ",en:"Two regional titles"}, s:{th:"ศิลปหัตถกรรมนักเรียน ระดับเขตพื้นที่ ครั้งที่ 73",en:"73rd Student Arts & Crafts Festival"}},
   {date:{th:"พ.ค. 2569",en:"May 2026"}, kind:"royal", go:"robot-3", t:{th:"ชนะเลิศระดับประเทศ ถ้วยพระราชทาน",en:"National Champion — Royal Trophy"}, s:{th:"TO BE NUMBER ONE Robot Championship",en:"TO BE NUMBER ONE Robot Championship"}},
   {date:{th:"7–9 ส.ค. 2569",en:"Aug 7–9, 2026"}, kind:"gold", go:"robot-1", t:{th:"ชนะเลิศ WRG Thailand 2026",en:"Champion — WRG Thailand 2026"}, s:{th:"Hit the Box (Senior)",en:"Hit the Box (Senior)"}},
-  {date:{th:"16–19 พ.ย. 2569",en:"Nov 16–19, 2026"}, kind:"intl", go:"robot-0", t:{th:"ชนะเลิศ WRG Japan 2026 (นานาชาติ)",en:"Champion — WRG Japan 2026 (International)"}, s:{th:"Hit the Box (Senior) · รองชนะเลิศอีก 2 รายการ — ชิบะ ญี่ปุ่น",en:"Hit the Box (Senior) · plus two runner-up awards — Chiba, Japan"}}
+  {date:{th:"16–19 พ.ย. 2569",en:"Nov 16–19, 2026"}, kind:"intl", go:"robot-0", t:{th:"ชนะเลิศ WRG Japan 2026 (นานาชาติ)",en:"Champion — WRG Japan 2026 (International)"}, s:{th:"Hit the Box (Senior) · รองชนะเลิศอีก 3 รายการ — ชิบะ ญี่ปุ่น",en:"Hit the Box (Senior) · plus three runner-up awards — Chiba, Japan"}}
 ];
 
 /* ===================================================================== */
@@ -2224,6 +2248,62 @@ function grp(list){const k="g"+(gid++);GROUPS[k]=list;return k}
 /* grids and cards show a light 800px copy from images/thumbs/ (≈⅓ of the pixels to decode, so scrolling
    stays smooth); the lightbox still opens the full-size original. If a thumb is missing, the original loads. */
 const TH=src=>String(src).replace(/^images\/(photos|certs)\//,"images/thumbs/$1/");
+/* ---------- post time, Facebook style ----------
+   each post stores posted:"YYYY-MM-DDTHH:MM" in Thai time (CE). Shown as "โพสต์เมื่อ 2 วัน" / "Posted 2d ago";
+   older than 7 days → the date (year dropped when it is this year). Hover / tap / focus shows the full date. */
+const PT={
+  thD:["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"],
+  thM:["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."],
+  thML:["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"],
+  enD:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+  enM:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+  enML:["January","February","March","April","May","June","July","August","September","October","November","December"]
+};
+function ptParse(iso){
+  const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(iso||""); if(!m) return null;
+  const y=+m[1], mo=+m[2]-1, d=+m[3], h=+m[4], mi=+m[5];
+  return {y,mo,d,h,mi,t:Date.UTC(y,mo,d,h-7,mi),wd:new Date(Date.UTC(y,mo,d)).getUTCDay()};  /* stored as Thai time (UTC+7) */
+}
+function ptRel(iso){
+  const p=ptParse(iso); if(!p) return "";
+  const th=L==="th", s=Math.max(0,(Date.now()-p.t)/1000);
+  if(s<60) return th?"โพสต์เมื่อสักครู่":"Posted just now";
+  if(s<3600){ const n=Math.floor(s/60); return th?`โพสต์เมื่อ ${n} นาที`:`Posted ${n}m ago`; }
+  if(s<86400){ const n=Math.floor(s/3600); return th?`โพสต์เมื่อ ${n} ชั่วโมง`:`Posted ${n}h ago`; }
+  if(s<604800){ const n=Math.floor(s/86400); return th?`โพสต์เมื่อ ${n} วัน`:`Posted ${n}d ago`; }
+  const thisYear=new Date(Date.now()+7*3600e3).getUTCFullYear()===p.y;
+  return th?`โพสต์เมื่อ ${p.d} ${PT.thM[p.mo]}${thisYear?"":" "+(p.y+543)}`
+           :`Posted ${PT.enM[p.mo]} ${p.d}${thisYear?"":", "+p.y}`;
+}
+function ptFull(iso){
+  const p=ptParse(iso); if(!p) return "";
+  const hh=String(p.h).padStart(2,"0"), mm=String(p.mi).padStart(2,"0");
+  if(L==="th") return `วัน${PT.thD[p.wd]}ที่ ${p.d} ${PT.thML[p.mo]} ${p.y+543} เวลา ${hh}:${mm} น.`;
+  const h12=p.h%12||12;
+  return `${PT.enD[p.wd]}, ${PT.enML[p.mo]} ${p.d}, ${p.y} at ${h12}:${mm} ${p.h<12?"AM":"PM"}`;
+}
+const PT_IC=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
+function postedHTML(iso,cls){
+  if(!iso) return "";
+  const full=ptFull(iso);
+  return `<time class="pt${cls?" "+cls:""}" datetime="${iso}:00+07:00" data-pt="${iso}" data-full="${full}" aria-label="${full}" tabindex="0">${PT_IC}<span>${ptRel(iso)}</span></time>`;
+}
+function ptRefresh(){
+  document.querySelectorAll("time.pt[data-pt]").forEach(el=>{ const t=ptRel(el.dataset.pt), s=el.lastElementChild; if(s&&s.textContent!==t) s.textContent=t; });
+}
+setInterval(()=>{ if(!document.hidden) ptRefresh(); },60000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) ptRefresh(); });
+/* tap (phones) or click shows the full date for a few seconds; anywhere else hides it */
+let ptTimer=0;
+addEventListener("click",e=>{
+  const el=e.target.closest&&e.target.closest("time.pt");
+  document.querySelectorAll("time.pt.show").forEach(x=>{ if(x!==el) x.classList.remove("show"); });
+  if(!el) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  el.classList.toggle("show"); clearTimeout(ptTimer);
+  if(el.classList.contains("show")) ptTimer=setTimeout(()=>el.classList.remove("show"),3500);
+},true);
+
 window.thumbFail=el=>{ el.onerror=null; el.src=el.src.replace("/images/thumbs/","/images/"); };
 const img=(src,k,i,alt="",pos="")=>`<img src="${TH(src)}" loading="lazy" decoding="async" onerror="thumbFail(this)" alt="${alt}" data-g="${k}" data-i="${i}"${pos?` style="object-position:${pos}"`:""}>`;
 /* pos (optional): where each photo is anchored when the grid crops it to 4:3 — keeps faces in frame on tall photos */
@@ -2237,7 +2317,7 @@ const featHTML=p=>p.list?`<details class="feat"><summary>${L==="th"?"ฟีเ�
 /* official result sheets (tall posters): shown whole, side by side, and open in the lightbox */
 function resSheets(list){
   const k=grp(list.map(s=>({src:s})));
-  return `<div class="post-res"><p class="pr-h">${L==="th"?"📋 ประกาศผลอย่างเป็นทางการ":"📋 Official results"}</p><div class="pr-grid">${list.map((s,i)=>img(s,k,i)).join("")}</div></div>`;
+  return `<div class="post-res"><p class="pr-h">${L==="th"?"📋 ประกาศผลอย่างเป็นทางการ":"📋 Official results"}</p><div class="pr-grid n${list.length}">${list.map((s,i)=>img(s,k,i)).join("")}</div></div>`;
 }
 function postVid(r){
   const v=r.video;
@@ -2247,9 +2327,11 @@ function postVid(r){
 }
 function post(r){
   return `<article class="card post" data-item="Robot: ${r.title.en}">
-    <div class="post-head"><div class="av" style="background-image:url(${P}profile.jpg)"></div><div><b>${T(ME.name)}</b><small>${T(r.date)}</small></div></div>
+    <div class="post-head"><div class="av" style="background-image:url(${P}profile.jpg)"></div><div><b>${T(ME.name)}</b><small>${postedHTML(r.posted)}</small></div></div>
     <span class="tag-medal ${r.medal==="gold"?"m-gold":"m-cyan"}">${r.medal==="gold"?"🏆":"🌏"} ${T(r.title)}</span>
-    ${r.story?`<div class="story">${r.story.map(([k,v])=>`<div class="srow ${k}"><b>${T(STORY_LABEL[k])}</b><span>${T(v)}</span></div>`).join("")}</div>`:`<p>${T(r.text)}</p>`}
+    ${(()=>{ const when=`<div class="srow when"><b>${L==="th"?"วันแข่ง":"DATE"}</b><span>${T(r.date)}</span></div>`;
+      return r.story?`<div class="story">${when}${r.story.map(([k,v])=>`<div class="srow ${k}"><b>${T(STORY_LABEL[k])}</b><span>${T(v)}</span></div>`).join("")}</div>`
+                    :`<div class="story">${when}</div><p>${T(r.text)}</p>`; })()}
     ${r.specs?`<div class="specs">${r.specs.map(s=>`<span class="chip">${s}</span>`).join("")}</div>`:""}
     ${r.results?resSheets(r.results):""}
     ${r.video?postVid(r):""}
@@ -2305,11 +2387,11 @@ function cine(HL){
         <p class="c-kicker"><span></span>PORTFOLIO · 2026</p>
         <h2 class="c-name">${T(ME.name)}</h2>
         <p class="c-tag">${T(ME.tagline)}</p>
-        <div class="c-badges">${ME.badges.slice(0,2).map((b,i)=>`<span class="pill${i===0?" top":""}">${flagify(T(b))}</span>`).join("")}</div>
+        <div class="c-badges">${ME.badges.filter(b=>!b.th.includes("🇯🇵")).slice(0,2).map((b,i)=>`<span class="pill${i===0?" top":""}">${flagify(T(b))}</span>`).join("")}</div>
         <div class="c-cta"><a class="btn btn-cyan" href="mailto:Taweesinkinrat@gmail.com">${T(UI.contact)}</a>
           <button class="btn btn-soft" data-resume><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Resume</button></div>
       </div>
-      <div class="c-portrait" aria-label="${T(ME.name)}"><i style="background-image:url(${P}profile.jpg)"></i><span>${flagify(T(ME.badges[2]))}</span></div>
+      <div class="c-portrait" aria-label="${T(ME.name)}"><i style="background-image:url(${P}profile.jpg)"></i><span>${flagify(T(ME.badges.find(b=>b.th.includes("🇯🇵"))||ME.badges[0]))}</span></div>
     </div>
     <div class="c-cue" aria-hidden="true"><i></i><span>SCROLL</span></div>
   </div></section>
@@ -2385,7 +2467,7 @@ function renderResume(){
    <header class="rs-head"><div class="rs-photo" style="background-image:url(${P}profile.jpg)"></div>
     <div class="rs-id"><h1>${T(ME.name)}</h1><p class="rs-tag">${T(ME.tagline)}</p>
      <div class="rs-contact"><span><a href="mailto:Taweesinkinrat@gmail.com">Taweesinkinrat@gmail.com</a></span><span>${th?"จ.อุทัยธานี":"Uthai Thani, Thailand"}</span><span><a href="https://taweesinkinrat-droid.github.io/taweesin-portfolio-/?utm_source=resume_pdf&amp;utm_medium=pdf&amp;utm_campaign=portfolio#home">taweesinkinrat-droid.github.io/taweesin-portfolio-</a></span></div>
-     <div class="rs-badges">${ME.badges.map((b,i)=>`<span class="${i===2?"c":""}">${i===2?FLAG["🇯🇵"]:""}${clean(T(b))}</span>`).join("")}</div></div>
+     <div class="rs-badges">${ME.badges.map(b=>{ const jp=b.th.includes("🇯🇵"); return `<span class="${jp?"c":""}">${jp?FLAG["🇯🇵"]:""}${clean(T(b))}</span>`; }).join("")}</div></div>
     <div class="rs-qr">${QR_SVG}<small>${th?"สแกนดูผลงาน วิดีโอ<br>และโมเดล 3D ทั้งหมด":"Scan for videos, 3D<br>models &amp; full portfolio"}</small></div>
    </header>
    <div class="rs-body">
@@ -2515,7 +2597,7 @@ function render(){
       </div>
       <div class="proj-smart-content">
         <span class="tag-medal m-gold">🏆 ${T(p.badge)}</span>
-        <h3>${T(p.title)}</h3><p class="muted" style="margin:6px 0">${T(p.text)}</p>
+        <h3>${T(p.title)}</h3><div class="pt-line">${postedHTML(p.posted)}</div><p class="muted" style="margin:6px 0">${T(p.text)}</p>
         ${p.story?storyHTML(p)+featHTML(p):`<ul class="dots">${T(p.list).map(x=>`<li>${x}</li>`).join("")}</ul>`}
         <div class="specs">${p.tags.map(t=>`<span class="chip">${t}</span>`).join("")}</div>
       </div>
@@ -2524,7 +2606,7 @@ function render(){
         :`<div class="media-top">${p.img?img(p.img,k,0):`<div class="bp">${ART.chassis}</div>`}</div>`;
     const pMore=p.more?`<div class="pics n${Math.min(p.more.length,3)===3?2:p.more.length}" style="margin-top:10px">${p.more.slice(0,2).map((s,i)=>img(s,k,i+(p.img?1:0))).join("")}</div>`:"";
     const pBody=`${p.badge?`<span class="tag-medal m-gold">🏆 ${T(p.badge)}</span>`:""}
-      <h3>${T(p.title)}</h3><p class="muted" style="margin:6px 0">${T(p.text)}</p>
+      <h3>${T(p.title)}</h3><div class="pt-line">${postedHTML(p.posted)}</div><p class="muted" style="margin:6px 0">${T(p.text)}</p>
       ${p.story?storyHTML(p)+featHTML(p):(p.list?`<ul class="dots">${T(p.list).map(x=>`<li>${x}</li>`).join("")}</ul>`:"")}
       ${p.team?`<p class="proj-team"><b>${L==="th"?"ทีมงาน":"Team"}:</b> ${T(p.team)}</p>`:""}
       ${p.result&&!p.story?`<p class="proj-result">${T(p.result)}</p>`:""}
@@ -2545,7 +2627,7 @@ function render(){
    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 g-lg-4">${DESIGNS.map(d=>`<div class="col"><article class="card h-100" data-item="3D: ${d.title.en}"><div class="media-top">${
      d.stl?`<div class="stl-viewer" data-stl="${d.stl}"><span class="stl-tag">3D</span><div class="stl-loading">${L==="th"?"กำลังโหลดโมเดล 3D…":"Loading 3D model…"}</div></div>`
      :d.src?`<img src="${TH(d.src)}" loading="lazy" decoding="async" onerror="thumbFail(this)" alt="">`:`<div class="bp">${ART[d.art]}</div>`
-   }</div><h3>${T(d.title)}</h3><p class="muted">${T(d.text)}</p></article></div>`).join("")}</div>`;
+   }</div><h3>${T(d.title)}</h3><div class="pt-line">${postedHTML(d.posted)}</div><p class="muted">${T(d.text)}</p></article></div>`).join("")}</div>`;
 
   renderCerts();
 
@@ -2556,7 +2638,7 @@ function render(){
 
   /* videos */
   activeVideoEl=null;
-  document.getElementById("p-videos").innerHTML=`<div class="row row-cols-1 row-cols-md-2 g-3 g-lg-4">${VIDEOS.map(v=>`<div class="col"><div class="card h-100" data-item="Video: ${v.title.en}"><div class="vid" ${v.yt?`data-yt="${v.yt}"`:""}>${v.yt?posterHTML(v.yt):`<span>▶ ${T(UI.addVid)}</span>`}</div><h3>${T(v.title)}</h3></div></div>`).join("")}</div>`;
+  document.getElementById("p-videos").innerHTML=`<div class="row row-cols-1 row-cols-md-2 g-3 g-lg-4">${VIDEOS.map(v=>`<div class="col"><div class="card h-100" data-item="Video: ${v.title.en}"><div class="vid" ${v.yt?`data-yt="${v.yt}"`:""}>${v.yt?posterHTML(v.yt):`<span>▶ ${T(UI.addVid)}</span>`}</div><h3>${T(v.title)}</h3><div class="pt-line">${postedHTML(v.posted)}</div></div></div>`).join("")}</div>`;
 
   /* about */
   document.getElementById("p-about").innerHTML=`<div class="row g-3 g-lg-4">
@@ -4102,7 +4184,7 @@ function mRender(){
       const pos=r.picPos||[], res=mResult(r);
       return `<article class="m-card m-comp" data-anchor="robot-${i}" data-det="robot:${i}" data-item="Robot: ${mQ(r.title.en)}">
         <div class="mc-cover"><img src="${TH(r.pics[0])}" loading="lazy" decoding="async" onerror="thumbFail(this)" alt=""${pos[0]?` style="object-position:${pos[0]}"`:""}><span class="mc-chip${r.medal==="gold"?"":" cy"}">${r.medal==="gold"?MI.trophy:MI.globe}<span data-qs>${T(r.date)}</span></span>${r.pics.length>1?`<span class="mc-n">${MI.cam}${r.pics.length}</span>`:""}</div>
-        <div class="mc-b"><h3 data-qt>${T(r.title)}</h3>${res?`<p class="mc-res">${res}</p>`:""}</div>
+        <div class="mc-b"><h3 data-qt>${T(r.title)}</h3>${postedHTML(r.posted)}${res?`<p class="mc-res">${res}</p>`:""}</div>
         <div class="mc-more"><span>${th?"อ่านเรื่องเต็ม":"Read the full story"}</span>${MI.chev}</div></article>`; }).join("")}</div>`;
 
   /* ---------- PROJECTS ---------- */
@@ -4112,7 +4194,7 @@ function mRender(){
       const media=p.video?`<div class="mp-vid"><video controls preload="none" playsinline ${p.video.poster?`poster="${p.video.poster}"`:""} data-item="Project: ${mQ(name)}"><source src="${p.video.src}" type="video/mp4"></video></div>`
         :p.img?`<div class="mc-cover"><img src="${TH(p.img)}" loading="lazy" decoding="async" onerror="thumbFail(this)" alt="">${n>1?`<span class="mc-n">${MI.cam}${n}</span>`:""}</div>`:"";
       return `<article class="m-card m-proj"${p.layout==="smart"?' data-anchor="smart"':""} data-det="proj:${i}" data-item="Project: ${mQ(name)}">${media}
-        <div class="mc-b">${p.badge?`<span class="m-badge">${MI.trophy}<span>${T(p.badge)}</span></span>`:""}<h3 data-qt>${tt}</h3><p class="mt">${T(p.text)}</p>
+        <div class="mc-b">${p.badge?`<span class="m-badge">${MI.trophy}<span>${T(p.badge)}</span></span>`:""}<h3 data-qt>${tt}</h3>${postedHTML(p.posted)}<p class="mt">${T(p.text)}</p>
         ${p.tags&&p.tags.length?`<div class="m-tags">${p.tags.map(t=>`<span class="m-tag">${t}</span>`).join("")}</div>`:""}</div>
         <div class="mc-more"><span>${th?"ดูรายละเอียดโครงงาน":"Project details"}</span>${MI.chev}</div></article>`; }).join("")}</div>`;
 
@@ -4121,7 +4203,7 @@ function mRender(){
    +`<div class="m-3ds">${DESIGNS.map(d=>`<article class="m-card m-3d" data-item="3D: ${mQ(d.title.en)}">${
       d.stl?`<div class="stl-viewer" data-stl="${d.stl}"><span class="stl-tag">3D</span><div class="stl-loading">${th?"กำลังโหลดโมเดล 3D…":"Loading 3D model…"}</div></div>`
       :d.src?`<div class="mc-cover"><img src="${TH(d.src)}" loading="lazy" decoding="async" onerror="thumbFail(this)" alt=""></div>`:""
-     }<div class="m3-b"><h3 data-qt>${T(d.title)}</h3><p>${T(d.text)}</p></div></article>`).join("")}</div>`;
+     }<div class="m3-b"><h3 data-qt>${T(d.title)}</h3>${postedHTML(d.posted)}<p>${T(d.text)}</p></div></article>`).join("")}</div>`;
 
   mRenderCerts();
 
@@ -4133,7 +4215,7 @@ function mRender(){
   /* ---------- VIDEOS ---------- */
   activeVideoEl=null;
   document.getElementById("p-videos").innerHTML=mHead(T(UI.videos),th?"แตะเพื่อเล่น เล่นได้ทีละคลิป":"Tap to play, one clip at a time")
-   +`<div class="m-vids">${VIDEOS.map(v=>`<article class="m-card m-vid" data-item="Video: ${mQ(v.title.en)}"><div class="vid" ${v.yt?`data-yt="${v.yt}"`:""}>${v.yt?posterHTML(v.yt):`<span>▶ ${T(UI.addVid)}</span>`}</div><h3 data-qt>${T(v.title)}</h3></article>`).join("")}</div>`;
+   +`<div class="m-vids">${VIDEOS.map(v=>`<article class="m-card m-vid" data-item="Video: ${mQ(v.title.en)}"><div class="vid" ${v.yt?`data-yt="${v.yt}"`:""}>${v.yt?posterHTML(v.yt):`<span>▶ ${T(UI.addVid)}</span>`}</div><h3 data-qt>${T(v.title)}</h3><div class="mv-pt">${postedHTML(v.posted)}</div></article>`).join("")}</div>`;
 
   /* ---------- ABOUT ---------- */
   document.getElementById("p-about").innerHTML=mHead(T(UI.about),th?"ประวัติ การศึกษา และช่องทางติดต่อ":"Background, education and contact")+`
@@ -4272,7 +4354,7 @@ addEventListener("keydown",e=>{ if(e.key==="Escape"&&isM()) mCloseSheet(); });
       const k=grp(r.pics.map(s=>({src:s,t:tt})));
       return {name:"Robot: "+r.title.en, title:tt, html:gal(r.pics,k,r.picPos||[])
         +`<div class="md-h"><span class="md-chip${r.medal==="gold"?"":" cy"}">${r.medal==="gold"?MI.trophy:MI.globe}<span>${T(r.date)}</span></span>
-          <h1 class="md-title" id="mdTitle">${tt}</h1>${res?`<p class="md-res">${res}</p>`:""}</div>
+          <h1 class="md-title" id="mdTitle">${tt}</h1>${postedHTML(r.posted)}${res?`<p class="md-res">${res}</p>`:""}</div>
           <div class="md-body">${r.story?mStory(r.story.filter(([x])=>x!=="result"||!res)):`<p class="mt">${T(r.text)}</p>`}
           ${r.video?postVid(r):""}${r.results?resSheets(r.results):""}</div>`};
     }
@@ -4281,7 +4363,7 @@ addEventListener("keydown",e=>{ if(e.key==="Escape"&&isM()) mCloseSheet(); });
     const k=grp(list.map(s=>({src:s,t:tt})));
     return {name:"Project: "+name, title:tt, html:(p.video?`<div class="md-vid"><video controls preload="metadata" playsinline ${p.video.poster?`poster="${p.video.poster}"`:""} data-item="Project: ${mQ(name)}"><source src="${p.video.src}" type="video/mp4"></video></div>`:"")
       +gal(list,k)
-      +`<div class="md-h">${p.badge?`<span class="md-chip">${MI.trophy}<span>${T(p.badge)}</span></span>`:""}<h1 class="md-title" id="mdTitle">${tt}</h1><p class="md-lead">${T(p.text)}</p>
+      +`<div class="md-h">${p.badge?`<span class="md-chip">${MI.trophy}<span>${T(p.badge)}</span></span>`:""}<h1 class="md-title" id="mdTitle">${tt}</h1>${postedHTML(p.posted)}<p class="md-lead">${T(p.text)}</p>
         ${p.tags&&p.tags.length?`<div class="m-tags">${p.tags.map(t=>`<span class="m-tag">${t}</span>`).join("")}</div>`:""}</div>
         <div class="md-body">${p.story?mStory(p.story):""}
         ${p.list?`<h2 class="md-sub">${th?"ฟีเจอร์ทั้งหมด":"All features"}</h2><ul class="m-ul">${T(p.list).map(x=>`<li>${x}</li>`).join("")}</ul>`:""}
